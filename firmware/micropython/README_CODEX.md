@@ -1,0 +1,30 @@
+# Codex status firmware (MicroPython)
+
+Upload every `.py` file in this directory to the RP2040-Zero root using Thonny,
+then soft-reboot with `Ctrl+D`. `main.py` keeps the supplied DuskRain boot
+animation and home screen, and then receives Codex status messages over the
+module's built-in USB-C serial connection.
+
+The Windows host already sends the required protocol:
+
+```json
+{"frame":"TOOL","detail":"Routing PCB","online":true}
+```
+
+Supported normal `frame` values are `IDLE`, `THINK`, `TOOL`, `DONE`, and
+`ERROR`. `TEST` is an assembly-only state that lights all three LEDs. Invalid
+input is shown as `BAD SERIAL` and lights the red LED.
+
+## Pin map
+
+| Function | RP2040-Zero GPIO | PCB net |
+|---|---:|---|
+| OLED SDA | GP4 | OLED_SDA |
+| OLED SCL | GP5 | OLED_SCL |
+| Red fault LED | GP0 | LED_RED_CTL |
+| Yellow active LED | GP1 | LED_YELLOW_CTL |
+| Green complete LED | GP2 | LED_GREEN_CTL |
+
+The three status LEDs are active-low. The firmware lights red for `ERROR`,
+yellow for `THINK`/`TOOL`, green for `DONE`, and leaves all LEDs off in `IDLE`.
+If the screen is physically upside down, set `OLED_ROTATION = 0` in `main.py`.

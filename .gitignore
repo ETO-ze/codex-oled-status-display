@@ -1,0 +1,24 @@
+# Python/runtime state
+__pycache__/
+*.py[cod]
+host/status.json
+host/*.tmp
+firmware/micropython/README.txt
+
+# Node and EasyEDA extension installation/cache
+node_modules/
+vendor/
+.clawhub/
+run-api-gateway_*.eext
+
+# Local project snapshots and editor artefacts
+codex_backup/
+.vscode/
+.idea/
+*.log
+
+# Build/export output; the native EasyEDA project is intentionally tracked.
+*.zip
+*.gerber
+*.gbr
+*.drl

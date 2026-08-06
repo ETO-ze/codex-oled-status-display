@@ -1,0 +1,50 @@
+# Runtime workflow
+
+```mermaid
+flowchart LR
+  C[Codex Desktop session log] --> B[Local activity bridge]
+  B -->|generic state only| J[host/status.json]
+  J --> P[USB serial publisher + desktop preview]
+  P -->|JSON at 115200 baud| R[RP2040-Zero]
+  R --> O[1.3 in SH1106 OLED]
+  R --> L[Red / Yellow / Green LEDs]
+```
+
+The bridge watches the newest local `~/.codex/sessions/**/*.jsonl` file. It
+does not transmit prompts, replies, tool arguments or tool output. It maps
+only local event classes to display states:
+
+| Codex event | OLED state | LED |
+|---|---|---|
+| New request or reasoning | `THINK` | Yellow |
+| Tool invocation/output | `TOOL` | Yellow |
+| Final response or task complete | `DONE` | Green |
+| Error event | `ERROR` | Red |
+
+The bridge deliberately distinguishes intermediate `commentary` from a final
+answer, so progress updates do not prematurely show `DONE`.
+
+## Start it
+
+Connect U1's USB-C port, then run:
+
+```powershell
+cd H:\playfround\codex_oled_display
+powershell -ExecutionPolicy Bypass -File .\host\run_codex_oled.ps1
+```
+
+The launcher starts both the bridge and the desktop preview. It discovers the
+RP2040 USB serial port automatically; override it with `-Port COM20` when
+needed.
+
+## On-wire protocol
+
+The publisher uses one UTF-8 JSON object per newline at 115200 baud:
+
+```json
+{"frame":"TOOL","detail":"TOOL EXEC","online":true}
+```
+
+The firmware replies with `CODEX ACK ...` after accepting a changed state.
+This acknowledgement is used for deployment diagnostics and is ignored by the
+desktop publisher.

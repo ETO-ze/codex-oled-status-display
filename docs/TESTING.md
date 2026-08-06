@@ -1,0 +1,15 @@
+# Verification
+
+The following checks were completed on the assembled RP2040 connection:
+
+| Check | Result |
+|---|---|
+| Python source compilation | Host and MicroPython source passed `py -m py_compile`. |
+| Frame data | Six startup bitmap modules were checked at 1024 bytes each. |
+| USB connection | RP2040 MicroPython USB serial detected as `COM20`. |
+| Firmware upload | `main.py` transferred with `mpremote`. |
+| Serial protocol | `IDLE`, `THINK`, `TOOL`, `DONE`, `ERROR` and `TEST` were accepted and acknowledged. |
+| End-to-end bridge | A local Codex `TOOL EXEC` event reached the RP2040 and returned `CODEX ACK TOOL TOOL EXEC`. |
+| State regression | Intermediate commentary was verified not to map to `DONE`; only `final` and `task_complete` do. |
+
+For board-level fabrication checks, see [../TEST_REPORT.md](../TEST_REPORT.md).
