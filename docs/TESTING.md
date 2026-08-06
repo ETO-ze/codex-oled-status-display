@@ -11,5 +11,6 @@ The following checks were completed on the assembled RP2040 connection:
 | Serial protocol | `IDLE`, `THINK`, `TOOL`, `DONE`, `ERROR` and `TEST` were accepted and acknowledged. |
 | End-to-end bridge | A local Codex `TOOL EXEC` event reached the RP2040 and returned `CODEX ACK TOOL TOOL EXEC`. |
 | State regression | Intermediate commentary was verified not to map to `DONE`; only `final` and `task_complete` do. |
+| USB recovery | A simulated serial write failure released the old handle; automatic discovery reconnected on a replacement COM port and resent the state. |
 
 For board-level fabrication checks, see [../TEST_REPORT.md](../TEST_REPORT.md).

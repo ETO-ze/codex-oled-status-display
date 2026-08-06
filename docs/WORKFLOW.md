@@ -35,7 +35,9 @@ powershell -ExecutionPolicy Bypass -File .\host\run_codex_oled.ps1
 
 The launcher starts both the bridge and the desktop preview. It discovers the
 RP2040 USB serial port automatically; override it with `-Port COM20` when
-needed.
+needed. The serial publisher tolerates unplug/replug: it closes a failed port,
+keeps the current Codex state, discovers the re-enumerated port and immediately
+resends that state.
 
 ## On-wire protocol
 

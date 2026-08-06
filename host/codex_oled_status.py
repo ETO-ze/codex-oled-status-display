@@ -65,15 +65,11 @@ def resolve_port(port: str | None) -> str | None:
 
 class StatusWindow:
     def __init__(self, port: str | None) -> None:
-        self.port = resolve_port(port)
+        self.port_request = port or "auto"
+        self.port: str | None = None
         self.last_wire = ""
         self.serial = None
-        if self.port:
-            try:
-                import serial  # type: ignore
-                self.serial = serial.Serial(self.port, 115200, timeout=0.1)
-            except Exception as exc:
-                print(f"Serial disabled ({self.port}): {exc}")
+        self.next_connect_at = 0.0
 
         self.root = tk.Tk()
         self.root.title("Codex OLED · 1.3 in")
@@ -84,13 +80,53 @@ class StatusWindow:
         self.canvas.pack()
         self.tick()
 
+    def disconnect_serial(self) -> None:
+        """Release a disappeared USB CDC port and force the next state resend."""
+        if self.serial is not None:
+            try:
+                self.serial.close()
+            except Exception:
+                pass
+        self.serial = None
+        self.port = None
+        self.last_wire = ""
+
+    def ensure_serial(self) -> bool:
+        """Reconnect after an RP2040 unplug/replug, including a changed COM port."""
+        if self.serial is not None:
+            return True
+        now = time.monotonic()
+        if now < self.next_connect_at:
+            return False
+        self.next_connect_at = now + 1.5
+        candidate = resolve_port(self.port_request)
+        if not candidate:
+            return False
+        try:
+            import serial  # type: ignore
+            self.serial = serial.Serial(candidate, 115200, timeout=0.1)
+            self.port = candidate
+            self.last_wire = ""
+            print(f"RP2040 connected: {candidate}")
+            return True
+        except Exception as exc:
+            self.serial = None
+            self.port = None
+            print(f"RP2040 not ready ({candidate}): {exc}")
+            return False
+
     def publish(self, status: dict[str, str], online: bool) -> None:
-        if not self.serial:
+        if not self.ensure_serial():
             return
         wire = json.dumps({"frame": status["frame"], "detail": status["detail"], "online": online})
         if wire != self.last_wire:
-            self.serial.write((wire + "\n").encode("utf-8"))
-            self.last_wire = wire
+            try:
+                self.serial.write((wire + "\n").encode("utf-8"))
+                self.serial.flush()
+                self.last_wire = wire
+            except Exception as exc:
+                print(f"RP2040 disconnected: {exc}")
+                self.disconnect_serial()
 
     def draw(self, status: dict[str, str], online: bool) -> None:
         name, accent = FRAMES[status["frame"]]

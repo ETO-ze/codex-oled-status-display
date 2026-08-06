@@ -90,8 +90,10 @@ powershell -ExecutionPolicy Bypass -File .\host\run_codex_oled.ps1
 ```
 
 The script installs `pyserial` if needed, finds the RP2040 serial port, starts
-the local Codex event bridge and opens the status window. Use `-Port COM20` to
-override automatic detection.
+the local Codex event bridge and opens the status window. If the board is
+unplugged and reinserted, it re-enumerates the USB device every 1.5 seconds and
+resends the current Codex state automatically. Use `-Port COM20` to override
+automatic detection.
 
 ## Repository layout
 
