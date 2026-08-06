@@ -39,7 +39,7 @@ def status_from_record(record: dict[str, Any]) -> tuple[str, str] | None:
         if event_type == "task_complete":
             return "DONE", "TASK COMPLETE"
         if event_type == "agent_message":
-            return ("DONE", "REPLY READY") if payload.get("phase") == "final" else ("THINK", "UPDATING")
+            return ("DONE", "REPLY READY") if payload.get("phase") in {"final", "final_answer"} else ("THINK", "UPDATING")
         if event_type in {"error", "task_error"}:
             return "ERROR", "CODEX ERROR"
 
@@ -55,7 +55,7 @@ def status_from_record(record: dict[str, Any]) -> tuple[str, str] | None:
         # Codex emits assistant ``commentary`` messages while a task is still
         # running.  Only its final response may complete the display state.
         if (item_type == "message" and payload.get("role") == "assistant"
-                and payload.get("phase") == "final"):
+                and payload.get("phase") in {"final", "final_answer"}):
             return "DONE", "REPLY READY"
 
     return None
