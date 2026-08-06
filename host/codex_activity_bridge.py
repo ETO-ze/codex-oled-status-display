@@ -19,6 +19,7 @@ CODEX_SESSIONS = Path.home() / ".codex" / "sessions"
 STATUS_PATH = Path(__file__).with_name("status.json")
 POLL_SECONDS = 0.25
 TAIL_BYTES = 128 * 1024
+DONE_TO_IDLE_SECONDS = 12.0
 
 
 def status_from_record(record: dict[str, Any]) -> tuple[str, str] | None:
@@ -137,12 +138,19 @@ def main() -> None:
     args = parser.parse_args()
 
     follower = CodexSessionFollower()
-    previous: tuple[str, str] | None = None
+    current: tuple[str, str] | None = None
+    done_since: float | None = None
     while True:
         status = latest_status(follower.read_updates())
-        if status is not None and status != previous:
+        if status is not None and status != current:
             write_status(*status)
-            previous = status
+            current = status
+            done_since = time.monotonic() if status[0] == "DONE" else None
+        if (current is not None and current[0] == "DONE" and done_since is not None
+                and time.monotonic() - done_since >= DONE_TO_IDLE_SECONDS):
+            current = ("IDLE", "CAT NAPPING")
+            done_since = None
+            write_status(*current)
         if args.once:
             return
         time.sleep(POLL_SECONDS)

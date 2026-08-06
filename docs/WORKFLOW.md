@@ -24,6 +24,11 @@ only local event classes to display states:
 The bridge deliberately distinguishes intermediate `commentary` from a final
 answer, so progress updates do not prematurely show `DONE`.
 
+After a completion, `DONE` remains visible for 12 seconds, then the bridge
+publishes `IDLE / CAT NAPPING`. This starts the firmware's DuskRain-style
+standby animation and switches all status LEDs off. The next Codex event exits
+standby immediately.
+
 ## Start it
 
 Connect U1's USB-C port, then run:

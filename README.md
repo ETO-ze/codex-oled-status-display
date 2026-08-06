@@ -22,6 +22,9 @@ RP2040-Zero，在 1.3 英寸 SH1106 OLED 和三色 LED 上实时显示。
   `DONE`.
 - **DuskRain home page** — supplied SH1106 startup animation is preserved, then
   a compact live status panel is rendered over the home screen.
+- **Cat-nap standby loop** — after `DONE` remains visible for 12 seconds, the
+  bridge enters `IDLE` and the OLED shows a four-frame sleeping-cat, drifting-Z
+  and twinkling-star animation until the next Codex event.
 - **Three hardware indicators** — red fault, yellow active and green complete
   LEDs are controlled by GP0/GP1/GP2.
 - **Local preview** — a Windows always-on-top preview mirrors the compact

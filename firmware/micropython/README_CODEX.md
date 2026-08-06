@@ -28,3 +28,7 @@ input is shown as `BAD SERIAL` and lights the red LED.
 The three status LEDs are active-low. The firmware lights red for `ERROR`,
 yellow for `THINK`/`TOOL`, green for `DONE`, and leaves all LEDs off in `IDLE`.
 If the screen is physically upside down, set `OLED_ROTATION = 0` in `main.py`.
+
+`IDLE` renders the low-frequency DuskRain standby loop from `idle_anim.py`:
+the cat scene remains on screen while Z characters and stars move through four
+frames at 700 ms intervals.

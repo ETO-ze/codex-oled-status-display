@@ -13,5 +13,6 @@ The following checks were completed on the assembled RP2040 connection:
 | State regression | Intermediate commentary was verified not to map to `DONE`; only `final` and `task_complete` do. |
 | USB recovery | A simulated serial write failure released the old handle; automatic discovery reconnected on a replacement COM port and resent the state. |
 | Startup timing | After a real COM20 reset, SH1106 was detected at `0x3C`; repeated status heartbeats survived the startup animation and received `CODEX ACK TOOL HEARTBEAT TEST`. |
+| Standby animation | `idle_anim.py` passed all four-frame framebuffer render checks; deployed COM20 firmware detected `0x3C` and acknowledged `IDLE / CAT NAPPING`. |
 
 For board-level fabrication checks, see [../TEST_REPORT.md](../TEST_REPORT.md).

@@ -6,7 +6,7 @@ boot, the RP2040 accepts one JSON object per USB-CDC serial line, for example:
 """
 
 from machine import Pin, I2C
-from time import sleep_ms
+from time import sleep_ms, ticks_ms
 import sys
 
 try:
@@ -27,6 +27,7 @@ from moon_2 import BITMAP as MOON_2
 from cat_scene import BITMAP as CAT_SCENE
 from logo import BITMAP as LOGO
 from home import BITMAP as HOME
+from idle_anim import draw_idle_standby, IDLE_FRAME_INTERVAL_MS
 
 OLED_WIDTH = 128
 OLED_HEIGHT = 64
@@ -171,13 +172,23 @@ def main():
     state = {"frame": "IDLE", "detail": "SYSTEM READY", "online": False}
     poller = make_serial_poller()
     print("CODEX OLED READY %02X" % address)
+    last_idle_phase = -1
     if oled is not None:
-        draw_status_home(oled, state, address)
+        initial_phase = (ticks_ms() // IDLE_FRAME_INTERVAL_MS) % 4
+        draw_idle_standby(oled, initial_phase)
+        last_idle_phase = initial_phase
     set_status_leds(leds, state["frame"])
     while True:
-        if receive_status(poller, state):
-            if oled is not None:
-                draw_status_home(oled, state, address)
+        changed = receive_status(poller, state)
+        if oled is not None and state["frame"] == "IDLE":
+            idle_phase = (ticks_ms() // IDLE_FRAME_INTERVAL_MS) % 4
+            if idle_phase != last_idle_phase:
+                draw_idle_standby(oled, idle_phase)
+                last_idle_phase = idle_phase
+        elif changed:
+            draw_status_home(oled, state, address)
+            last_idle_phase = -1
+        if changed:
             set_status_leds(leds, state["frame"])
         sleep_ms(25)
 
