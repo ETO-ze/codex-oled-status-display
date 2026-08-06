@@ -124,7 +124,6 @@ and a local Codex-to-OLED end-to-end transfer have been tested. See
 
 ## Attribution and license
 
-The DuskRain animation bundle was supplied to this project without a stated
-redistribution license; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
-Choose a repository license only after confirming that those assets may be
-redistributed, or replace them with appropriately licensed artwork.
+This project is released under the [MIT License](LICENSE). The project owner
+has authorized public redistribution of the supplied DuskRain animation bundle;
+see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
