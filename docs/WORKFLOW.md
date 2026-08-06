@@ -37,7 +37,9 @@ The launcher starts both the bridge and the desktop preview. It discovers the
 RP2040 USB serial port automatically; override it with `-Port COM20` when
 needed. The serial publisher tolerates unplug/replug: it closes a failed port,
 keeps the current Codex state, discovers the re-enumerated port and immediately
-resends that state.
+resends that state. It also transmits a one-second state heartbeat, so a board
+that has just reset and is still playing its boot animation receives the current
+state as soon as its firmware begins listening.
 
 ## On-wire protocol
 

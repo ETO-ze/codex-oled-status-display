@@ -12,5 +12,6 @@ The following checks were completed on the assembled RP2040 connection:
 | End-to-end bridge | A local Codex `TOOL EXEC` event reached the RP2040 and returned `CODEX ACK TOOL TOOL EXEC`. |
 | State regression | Intermediate commentary was verified not to map to `DONE`; only `final` and `task_complete` do. |
 | USB recovery | A simulated serial write failure released the old handle; automatic discovery reconnected on a replacement COM port and resent the state. |
+| Startup timing | After a real COM20 reset, SH1106 was detected at `0x3C`; repeated status heartbeats survived the startup animation and received `CODEX ACK TOOL HEARTBEAT TEST`. |
 
 For board-level fabrication checks, see [../TEST_REPORT.md](../TEST_REPORT.md).

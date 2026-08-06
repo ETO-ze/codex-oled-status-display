@@ -11,6 +11,7 @@ from pathlib import Path
 
 STATUS_PATH = Path(__file__).with_name("status.json")
 OLED_W, OLED_H, SCALE = 128, 64, 4
+STATUS_HEARTBEAT_SECONDS = 1.0
 FRAMES = {
     "IDLE": ("IDLE", "#8ab4f8"),
     "THINK": ("THINK", "#f6c945"),
@@ -70,6 +71,7 @@ class StatusWindow:
         self.last_wire = ""
         self.serial = None
         self.next_connect_at = 0.0
+        self.last_sent_at = 0.0
 
         self.root = tk.Tk()
         self.root.title("Codex OLED · 1.3 in")
@@ -90,6 +92,7 @@ class StatusWindow:
         self.serial = None
         self.port = None
         self.last_wire = ""
+        self.last_sent_at = 0.0
 
     def ensure_serial(self) -> bool:
         """Reconnect after an RP2040 unplug/replug, including a changed COM port."""
@@ -107,6 +110,7 @@ class StatusWindow:
             self.serial = serial.Serial(candidate, 115200, timeout=0.1)
             self.port = candidate
             self.last_wire = ""
+            self.last_sent_at = 0.0
             print(f"RP2040 connected: {candidate}")
             return True
         except Exception as exc:
@@ -119,11 +123,15 @@ class StatusWindow:
         if not self.ensure_serial():
             return
         wire = json.dumps({"frame": status["frame"], "detail": status["detail"], "online": online})
-        if wire != self.last_wire:
+        now = time.monotonic()
+        # A USB open can reset the RP2040. Keep a small heartbeat until its
+        # startup animation ends, and thereafter to recover from any reset.
+        if wire != self.last_wire or now - self.last_sent_at >= STATUS_HEARTBEAT_SECONDS:
             try:
                 self.serial.write((wire + "\n").encode("utf-8"))
                 self.serial.flush()
                 self.last_wire = wire
+                self.last_sent_at = now
             except Exception as exc:
                 print(f"RP2040 disconnected: {exc}")
                 self.disconnect_serial()
