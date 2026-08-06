@@ -51,13 +51,17 @@ def resolve_port(port: str | None) -> str | None:
     except Exception as exc:
         print(f"Automatic serial detection unavailable: {exc}")
         return None
-    markers = ("rp2040", "rpi-rp2", "pico", "usb serial")
+    # Windows can expose MicroPython's CDC interface as either English
+    # "USB Serial" or Chinese "USB 串行设备". The Raspberry Pi USB VID is the
+    # stable detection signal for the RP2040 family.
+    rp2040_vids = {0x2E8A}
+    markers = ("rp2040", "rpi-rp2", "pico", "usb serial", "usb 串行设备")
     for candidate in list_ports.comports():
         description = " ".join(
             str(value or "")
             for value in (candidate.device, candidate.description, candidate.manufacturer)
         ).lower()
-        if any(marker in description for marker in markers):
+        if candidate.vid in rp2040_vids or any(marker in description for marker in markers):
             print(f"Using RP2040 serial port: {candidate.device}")
             return candidate.device
     print("No RP2040 USB CDC port found; preview remains active.")
