@@ -28,6 +28,7 @@ from cat_scene import BITMAP as CAT_SCENE
 from logo import BITMAP as LOGO
 from idle_anim import draw_idle_standby, IDLE_FRAME_INTERVAL_MS
 from status_anim import draw_status_animation, STATUS_FRAME_INTERVAL_MS
+from status_led import status_led_values
 
 OLED_WIDTH = 128
 OLED_HEIGHT = 64
@@ -82,9 +83,10 @@ def create_leds():
 
 def set_status_leds(leds, frame):
     red, yellow, green = leds
-    red.value(0 if frame == "ERROR" or frame == "TEST" else 1)
-    yellow.value(0 if frame == "THINK" or frame == "TOOL" or frame == "TEST" else 1)
-    green.value(0 if frame == "DONE" or frame == "TEST" else 1)
+    red_level, yellow_level, green_level = status_led_values(frame)
+    red.value(red_level)
+    yellow.value(yellow_level)
+    green.value(green_level)
 
 
 def play_startup(oled):
