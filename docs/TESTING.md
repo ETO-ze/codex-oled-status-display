@@ -18,5 +18,10 @@ The following checks were completed on the assembled RP2040 connection:
 | Animated status scenes | Host-side render tests covered `THINK`, `TOOL`, `DONE`, `ERROR`, and `TEST`, including seamless long-text ticker drawing. |
 | COM7 deployment | Updated `main.py` and `status_anim.py` were deployed to the RP2040; all five normal states returned `CODEX ACK`, including a 39-character tool activity. |
 | Portable Windows build | A 64-bit one-file `CodexOLED.exe` launched without the source Python entry points, discovered the relocated Codex session root, created its LocalAppData status file and acquired COM7. |
+| Standard installer | The signed offline Inno Setup package installed the runtime, uninstaller, desktop shortcut and current-user Startup shortcut under `%LOCALAPPDATA%\CodexOLED`. |
+| Installed COM7 runtime | The installed executable automatically selected Raspberry Pi VID `0x2E8A`, logged `RP2040 connected: COM7`, and reconnected after a direct device smoke test. |
+| Installed device ACK | Direct serial testing of the installed setup returned `CODEX ACK` for `IDLE`, `THINK`, `TOOL`, `DONE`, and `ERROR`. |
+| Single instance | A duplicate installed launch exited through the named mutex while the original tray runtime remained connected. |
+| Bootstrap freeze | Background Tk calls were replaced by a worker-event queue polled by the main UI thread; the standard installer embeds the runtime and needs no network during installation. |
 
 For board-level fabrication checks, see [../TEST_REPORT.md](../TEST_REPORT.md).

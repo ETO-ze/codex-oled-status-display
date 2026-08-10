@@ -1,7 +1,9 @@
 param(
     [Parameter(Mandatory = $true)]
     [string]$CertificateThumbprint,
-    [string]$TimestampUrl = "http://timestamp.digicert.com"
+    [string]$TimestampUrl = "http://timestamp.digicert.com",
+    [switch]$SkipPortable,
+    [switch]$SkipSetup
 )
 
 $ErrorActionPreference = "Stop"
@@ -12,7 +14,7 @@ $zipChecksumPath = "$zipPath.sha256"
 $setupExecutable = Join-Path $projectRoot "release\CodexOLED-Setup-Windows-x64.exe"
 $setupChecksumPath = "$setupExecutable.sha256"
 
-if (-not (Test-Path -LiteralPath $executable)) {
+if (-not $SkipPortable -and -not (Test-Path -LiteralPath $executable)) {
     throw "Build the portable package before signing it: $executable"
 }
 
@@ -44,20 +46,17 @@ function Protect-Executable([string]$Path, [string]$Description) {
     }
 }
 
-Protect-Executable $executable "Codex OLED Status Display"
-if (Test-Path -LiteralPath $setupExecutable) {
-    Protect-Executable $setupExecutable "Codex OLED Setup"
+if (-not $SkipPortable) {
+    Protect-Executable $executable "Codex OLED Status Display"
+    Compress-Archive -Force -Path (Join-Path $projectRoot "release\CodexOLED-Portable\*") -DestinationPath $zipPath
+    $zipHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $zipPath).Hash.ToLowerInvariant()
+    Set-Content -Encoding ascii -LiteralPath $zipChecksumPath -Value "$zipHash  CodexOLED-Portable-Windows-x64.zip"
+    Write-Output "Signed executable: $executable"
+    Write-Output "Repacked archive: $zipPath"
 }
-
-Compress-Archive -Force -Path (Join-Path $projectRoot "release\CodexOLED-Portable\*") -DestinationPath $zipPath
-$zipHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $zipPath).Hash.ToLowerInvariant()
-Set-Content -Encoding ascii -LiteralPath $zipChecksumPath -Value "$zipHash  CodexOLED-Portable-Windows-x64.zip"
-if (Test-Path -LiteralPath $setupExecutable) {
+if (-not $SkipSetup -and (Test-Path -LiteralPath $setupExecutable)) {
+    Protect-Executable $setupExecutable "Codex OLED Setup"
     $setupHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $setupExecutable).Hash.ToLowerInvariant()
     Set-Content -Encoding ascii -LiteralPath $setupChecksumPath -Value "$setupHash  CodexOLED-Setup-Windows-x64.exe"
-}
-Write-Output "Signed executable: $executable"
-Write-Output "Repacked archive: $zipPath"
-if (Test-Path -LiteralPath $setupExecutable) {
-    Write-Output "Signed downloader: $setupExecutable"
+    Write-Output "Signed installer: $setupExecutable"
 }

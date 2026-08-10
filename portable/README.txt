@@ -1,6 +1,9 @@
 Codex OLED Portable Edition
 ===========================
 
+For most Windows users, the standard CodexOLED-Setup-Windows-x64.exe wizard is
+recommended. This portable folder is intended for copy-and-run use.
+
 Quick start:
 1. Connect the RP2040-Zero that already has the Codex OLED firmware installed.
 2. Make sure Codex Desktop is running.
