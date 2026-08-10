@@ -129,8 +129,11 @@ RP2040-Zero and double-click `CodexOLED.exe`; Python, pip and a fixed COM number
 are not required. The package also contains an optional current-user sign-in
 startup installer.
 
-The portable executable starts hidden in the Windows notification area. Its
-cat tray icon can show or hide the desktop preview and exit the application.
+The Startup shortcut launches silently in the Windows notification area. The
+desktop shortcut opens a dark control center with the live OLED preview,
+Codex activity, RP2040/COM connection state, reconnect and log controls. If the
+runtime is already active, the shortcut reveals that existing single instance.
+The cat tray icon can also show or hide the control center and exit the app.
 For self-signing and trusted public distribution options, see
 [`docs/SIGNING.md`](docs/SIGNING.md).
 

@@ -9,7 +9,7 @@ import threading
 
 from codex_activity_bridge import run_bridge
 from codex_oled_status import main as run_status_window
-from runtime_paths import log_path
+from runtime_paths import log_path, show_request_path
 
 
 _mutex_handle = None
@@ -43,15 +43,23 @@ def configure_output_log() -> None:
     sys.stderr = _log_stream
 
 
+def request_existing_window() -> None:
+    try:
+        show_request_path().write_text("show", encoding="ascii")
+    except OSError as exc:
+        print(f"Unable to request the existing window: {exc}")
+
+
 def main() -> None:
     configure_output_log()
     if not acquire_single_instance():
-        print("Codex OLED is already running; duplicate launch ignored.")
+        request_existing_window()
+        print("Codex OLED is already running; requested its control center.")
         return
     print("Codex OLED starting.")
     bridge = threading.Thread(target=run_bridge, name="codex-oled-bridge", daemon=True)
     bridge.start()
-    run_status_window(default_hidden=True)
+    run_status_window(default_hidden="--hidden" in sys.argv and "--show" not in sys.argv)
 
 
 if __name__ == "__main__":

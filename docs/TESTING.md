@@ -23,5 +23,6 @@ The following checks were completed on the assembled RP2040 connection:
 | Installed device ACK | Direct serial testing of the installed setup returned `CODEX ACK` for `IDLE`, `THINK`, `TOOL`, `DONE`, and `ERROR`. |
 | Single instance | A duplicate installed launch exited through the named mutex while the original tray runtime remained connected. |
 | Bootstrap freeze | Background Tk calls were replaced by a worker-event queue polled by the main UI thread; the standard installer embeds the runtime and needs no network during installation. |
+| Control center | The installed v1.0.2 desktop shortcut revealed the already-running hidden instance; the dashboard reported COM7 connected and displayed live Codex activity without creating a second runtime. |
 
 For board-level fabrication checks, see [../TEST_REPORT.md](../TEST_REPORT.md).
