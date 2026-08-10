@@ -21,6 +21,13 @@ only local event classes to display states:
 | Final response or task complete | `DONE` | Green |
 | Error event | `ERROR` | Red |
 
+The bridge also reduces the current event to an ASCII-only activity label for
+the OLED ticker. Examples include `PLANNING NEXT STEPS`,
+`EDITING PROJECT FILES`, `RUNNING PROJECT CHECKS`, and
+`WAITING FOR PROCESS`. This is an allowlist mapping: prompt content, assistant
+messages, shell commands, paths, tool arguments, and tool output are not copied
+to the display.
+
 The bridge deliberately distinguishes intermediate `commentary` from a final
 answer, so progress updates do not prematurely show `DONE`.
 
@@ -28,6 +35,19 @@ After a completion, `DONE` remains visible for 12 seconds, then the bridge
 publishes `IDLE / CAT NAPPING`. This starts the firmware's DuskRain-style
 standby animation and switches all status LEDs off. The next Codex event exits
 standby immediately.
+
+Each normal state has its own animation theme:
+
+| State | OLED scene |
+|---|---|
+| `IDLE` | Sleeping cat, drifting Zs and twinkling night sky |
+| `THINK` | Orbiting particles around a pulsing idea core |
+| `TOOL` | Moving scanner and build conveyor |
+| `DONE` | Revealed check mark and falling confetti |
+| `ERROR` | Warning triangle with a restrained glitch pulse |
+
+Non-idle scenes share a continuous bottom ticker for the current safe activity
+label and a top-right USB/Codex online indicator.
 
 ## Start it
 
@@ -45,6 +65,16 @@ keeps the current Codex state, discovers the re-enumerated port and immediately
 resends that state. It also transmits a one-second state heartbeat, so a board
 that has just reset and is still playing its boot animation receives the current
 state as soon as its firmware begins listening.
+
+To run the launcher automatically at Windows sign-in, install its current-user
+Startup shortcut once:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\host\install_autostart.ps1
+```
+
+The shortcut uses automatic serial discovery by default. Pass `-Port COM7` to
+the installer only when a fixed COM assignment is required.
 
 ## On-wire protocol
 

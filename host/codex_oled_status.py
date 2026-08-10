@@ -8,8 +8,13 @@ import time
 import tkinter as tk
 from pathlib import Path
 
+try:
+    from runtime_paths import status_path
+except ImportError:  # package-style imports used by host-side tests
+    from .runtime_paths import status_path
 
-STATUS_PATH = Path(__file__).with_name("status.json")
+
+STATUS_PATH = status_path()
 OLED_W, OLED_H, SCALE = 128, 64, 4
 STATUS_HEARTBEAT_SECONDS = 1.0
 FRAMES = {
@@ -69,7 +74,7 @@ def resolve_port(port: str | None) -> str | None:
 
 
 class StatusWindow:
-    def __init__(self, port: str | None) -> None:
+    def __init__(self, port: str | None, start_hidden: bool = False) -> None:
         self.port_request = port or "auto"
         self.port: str | None = None
         self.last_wire = ""
@@ -81,10 +86,59 @@ class StatusWindow:
         self.root.title("Codex OLED · 1.3 in")
         self.root.attributes("-topmost", True)
         self.root.resizable(False, False)
+        self.root.protocol("WM_DELETE_WINDOW", self.hide_window)
         self.canvas = tk.Canvas(self.root, width=OLED_W * SCALE, height=OLED_H * SCALE,
                                 highlightthickness=0, bg="#050806")
         self.canvas.pack()
+        self.tray_icon = None
+        tray_ready = self.setup_tray()
+        if start_hidden and tray_ready:
+            self.root.withdraw()
         self.tick()
+
+    def setup_tray(self) -> bool:
+        """Create a tray icon so the preview can stay completely hidden."""
+        try:
+            import pystray  # type: ignore
+            from PIL import Image, ImageDraw  # type: ignore
+        except Exception as exc:
+            print(f"System tray unavailable: {exc}")
+            return False
+
+        image = Image.new("RGB", (64, 64), "#050806")
+        draw = ImageDraw.Draw(image)
+        accent = "#8ab4f8"
+        # Compact cat silhouette matching the physical display's theme.
+        draw.polygon(((12, 24), (18, 8), (28, 21), (36, 21), (47, 8), (52, 25)), fill=accent)
+        draw.rounded_rectangle((12, 20, 52, 54), radius=12, fill=accent)
+        draw.ellipse((23, 32, 27, 37), fill="#050806")
+        draw.ellipse((38, 32, 42, 37), fill="#050806")
+
+        def schedule(callback):
+            return lambda _icon, _item: self.root.after(0, callback)
+
+        menu = pystray.Menu(
+            pystray.MenuItem("显示预览", schedule(self.show_window), default=True),
+            pystray.MenuItem("隐藏预览", schedule(self.hide_window)),
+            pystray.Menu.SEPARATOR,
+            pystray.MenuItem("退出 Codex OLED", schedule(self.exit_app)),
+        )
+        self.tray_icon = pystray.Icon("CodexOLED", image, "Codex OLED", menu)
+        self.tray_icon.run_detached()
+        return True
+
+    def show_window(self) -> None:
+        self.root.deiconify()
+        self.root.attributes("-topmost", True)
+        self.root.lift()
+
+    def hide_window(self) -> None:
+        self.root.withdraw()
+
+    def exit_app(self) -> None:
+        if self.tray_icon is not None:
+            self.tray_icon.stop()
+        self.root.destroy()
 
     def disconnect_serial(self) -> None:
         """Release a disappeared USB CDC port and force the next state resend."""
@@ -165,15 +219,20 @@ class StatusWindow:
         self.root.after(250, self.tick)
 
 
-def main() -> None:
+def main(default_hidden: bool = False) -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "--port",
         default="auto",
         help="RP2040-Zero USB CDC COM port, or auto (default)",
     )
+    parser.add_argument(
+        "--hidden",
+        action="store_true",
+        help="start in the Windows notification area without the preview window",
+    )
     args = parser.parse_args()
-    app = StatusWindow(args.port)
+    app = StatusWindow(args.port, start_hidden=default_hidden or args.hidden)
     app.root.mainloop()
 
 
