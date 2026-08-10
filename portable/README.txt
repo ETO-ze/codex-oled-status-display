@@ -11,8 +11,9 @@ Quick start:
 
 No Python installation, pyserial package, or COM-port setting is required. The
 application discovers the RP2040 USB serial device and local Codex sessions
-automatically. It starts hidden in the Windows notification area. Double-click
-the tray cat to show the preview; use its menu to hide the preview or exit.
+automatically. A normal launch opens the control center; pass --hidden for a
+tray-only launch. Double-click the tray cat to show the control center; use its
+menu to hide it or exit.
 
 Optional auto-start:
 Right-click install_autostart.ps1 and choose "Run with PowerShell" to start the

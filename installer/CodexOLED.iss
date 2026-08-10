@@ -1,5 +1,5 @@
 #define MyAppName "Codex OLED"
-#define MyAppVersion "1.0.1"
+#define MyAppVersion "1.0.2"
 #define MyAppPublisher "ETO-ze"
 #define MyAppExeName "CodexOLED.exe"
 
@@ -37,11 +37,11 @@ Name: "startupicon"; Description: "Start Codex OLED when I sign in to Windows"; 
 Source: "..\release\CodexOLED-Portable\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
-Name: "{autodesktop}\Codex OLED"; Filename: "{app}\{#MyAppExeName}"; WorkingDir: "{app}"; Tasks: desktopicon
-Name: "{userstartup}\Codex OLED Status Display"; Filename: "{app}\{#MyAppExeName}"; WorkingDir: "{app}"; Tasks: startupicon
+Name: "{autodesktop}\Codex OLED"; Filename: "{app}\{#MyAppExeName}"; Parameters: "--show"; WorkingDir: "{app}"; Tasks: desktopicon
+Name: "{userstartup}\Codex OLED Status Display"; Filename: "{app}\{#MyAppExeName}"; Parameters: "--hidden"; WorkingDir: "{app}"; Tasks: startupicon
 
 [Run]
-Filename: "{app}\{#MyAppExeName}"; Description: "Launch Codex OLED"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\{#MyAppExeName}"; Parameters: "--show"; Description: "Launch Codex OLED Control Center"; Flags: nowait postinstall skipifsilent
 
 [UninstallDelete]
 Type: files; Name: "{app}\status.json"

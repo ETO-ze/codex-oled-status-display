@@ -27,6 +27,11 @@ def log_path() -> Path:
     return app_data_dir() / "CodexOLED.log"
 
 
+def show_request_path() -> Path:
+    """Cross-process signal used by shortcuts to reveal the tray window."""
+    return app_data_dir() / "show.request"
+
+
 def codex_session_roots() -> tuple[Path, ...]:
     """Find standard and relocated Codex session directories."""
     homes: list[Path] = []

@@ -10,6 +10,7 @@ $shortcutPath = Join-Path $startup "Codex OLED Status Display.lnk"
 $shell = New-Object -ComObject WScript.Shell
 $shortcut = $shell.CreateShortcut($shortcutPath)
 $shortcut.TargetPath = $executable
+$shortcut.Arguments = "--hidden"
 $shortcut.WorkingDirectory = $PSScriptRoot
 $shortcut.Description = "Start Codex OLED automatically at Windows sign-in"
 $shortcut.Save()
