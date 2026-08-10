@@ -27,5 +27,9 @@ The following checks were completed on the assembled RP2040 connection:
 | Offline indicators | With no desktop publisher connected, COM7 directly returned active-low RGB levels `1,1,1`, confirming that all three LEDs stay off. |
 | Connected idle indicator | With Codex connected and the aggregate state idle, COM7 returned `1,1,0`, confirming that only green is lit. |
 | Multi-project active indicator | An older active project beat a newer completed project in the aggregate state; the installed v1.0.3 runtime published `TOOL`, connected COM7, and the board returned `1,0,1`, confirming that only yellow is lit. |
+| Long-running sibling task | The v1.0.4 bridge kept a sibling task visible through the Codex thread index even though its multi-megabyte rollout file had not been the newest session; its mapped state remained `TOOL`. |
+| Session-root deduplication | The configured `D:\CodexData\.codex` root and the user-profile junction resolved to one canonical session root instead of scanning every rollout twice. |
+| Stable completion transition | Regression tests confirmed that an unchanged completed task publishes `DONE`, transitions once to `IDLE` after 12 seconds, and never replays the stale `DONE`. |
+| Installed v1.0.4 end-to-end | The installed aggregate published `TOOL / RUNNING PROJECT CHECKS`, automatically connected COM7, and a direct active-low RGB read returned `1,0,1` (yellow only). |
 
 For board-level fabrication checks, see [../TEST_REPORT.md](../TEST_REPORT.md).

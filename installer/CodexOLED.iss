@@ -1,5 +1,5 @@
 #define MyAppName "Codex OLED"
-#define MyAppVersion "1.0.3"
+#define MyAppVersion "1.0.4"
 #define MyAppPublisher "ETO-ze"
 #define MyAppExeName "CodexOLED.exe"
 

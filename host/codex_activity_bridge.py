@@ -9,18 +9,20 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import sqlite3
 import time
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
 try:
-    from runtime_paths import codex_session_roots, status_path
+    from runtime_paths import codex_session_roots, codex_state_databases, status_path
 except ImportError:  # package-style imports used by host-side tests
-    from .runtime_paths import codex_session_roots, status_path
+    from .runtime_paths import codex_session_roots, codex_state_databases, status_path
 
 
 CODEX_SESSIONS = codex_session_roots()
+CODEX_STATE_DATABASES = codex_state_databases()
 STATUS_PATH = status_path()
 POLL_SECONDS = 0.25
 TAIL_BYTES = 128 * 1024
@@ -121,7 +123,43 @@ class CodexSessionFollower:
         self.modified: dict[Path, float] = {}
 
     @staticmethod
-    def recent_sessions() -> dict[Path, float]:
+    def canonical_path(path: Path) -> Path:
+        text = str(path)
+        if text.startswith("\\\\?\\"):
+            text = text[4:]
+        return Path(os.path.realpath(os.path.abspath(text)))
+
+    @classmethod
+    def indexed_session_activity(cls) -> dict[Path, float]:
+        """Read thread activity timestamps that continue during long tool calls."""
+        cutoff_ms = int((time.time() - ACTIVE_SESSION_STALE_SECONDS) * 1000)
+        indexed: dict[Path, float] = {}
+        for database in CODEX_STATE_DATABASES:
+            if not database.exists():
+                continue
+            try:
+                connection = sqlite3.connect(
+                    "file:%s?mode=ro" % database.as_posix(), uri=True, timeout=0.1
+                )
+                try:
+                    rows = connection.execute(
+                        "SELECT rollout_path, COALESCE(updated_at_ms, updated_at * 1000) "
+                        "FROM threads "
+                        "WHERE rollout_path IS NOT NULL "
+                        "AND COALESCE(updated_at_ms, updated_at * 1000) >= ?",
+                        (cutoff_ms,),
+                    )
+                    for rollout_path, activity_ms in rows:
+                        path = cls.canonical_path(Path(str(rollout_path)))
+                        indexed[path] = max(indexed.get(path, 0.0), float(activity_ms) / 1000.0)
+                finally:
+                    connection.close()
+            except (OSError, sqlite3.Error, TypeError, ValueError):
+                continue
+        return indexed
+
+    @classmethod
+    def recent_sessions(cls) -> dict[Path, float]:
         cutoff = time.time() - ACTIVE_SESSION_STALE_SECONDS
         recent: dict[Path, float] = {}
         for root in CODEX_SESSIONS:
@@ -129,9 +167,16 @@ class CodexSessionFollower:
                 for item in root.rglob("*.jsonl"):
                     modified = item.stat().st_mtime
                     if modified >= cutoff:
-                        recent[item] = modified
+                        path = cls.canonical_path(item)
+                        recent[path] = max(recent.get(path, 0.0), modified)
             except (FileNotFoundError, OSError):
                 continue
+        # The rollout file can remain unchanged throughout a long-running tool.
+        # Codex Desktop's thread index is updated while that work is alive, so
+        # use it as a liveness supplement without reading conversation content.
+        for path, activity in cls.indexed_session_activity().items():
+            if path.exists():
+                recent[path] = max(recent.get(path, 0.0), activity)
         return recent
 
     def read_path_updates(self, path: Path) -> list[dict[str, Any]]:
@@ -199,21 +244,44 @@ def latest_status(records: list[dict[str, Any]]) -> tuple[str, str] | None:
     return result
 
 
+class BridgeState:
+    """Convert raw aggregate status into stable DONE-to-IDLE transitions."""
+
+    def __init__(self) -> None:
+        self.observed: tuple[str, str] | None = None
+        self.published: tuple[str, str] | None = None
+        self.done_since: float | None = None
+
+    def update(
+        self, status: tuple[str, str] | None, now: float
+    ) -> tuple[str, str] | None:
+        if status != self.observed:
+            self.observed = status
+            if status is None:
+                return None
+            self.published = status
+            self.done_since = now if status[0] == "DONE" else None
+            return status
+        if (
+            self.published is not None
+            and self.published[0] == "DONE"
+            and self.done_since is not None
+            and now - self.done_since >= DONE_TO_IDLE_SECONDS
+        ):
+            self.published = ("IDLE", "CAT NAPPING")
+            self.done_since = None
+            return self.published
+        return None
+
+
 def run_bridge(once: bool = False) -> None:
     follower = CodexSessionFollower()
-    current: tuple[str, str] | None = None
-    done_since: float | None = None
+    state = BridgeState()
     while True:
         status = follower.read_status()
-        if status is not None and status != current:
-            write_status(*status)
-            current = status
-            done_since = time.monotonic() if status[0] == "DONE" else None
-        if (current is not None and current[0] == "DONE" and done_since is not None
-                and time.monotonic() - done_since >= DONE_TO_IDLE_SECONDS):
-            current = ("IDLE", "CAT NAPPING")
-            done_since = None
-            write_status(*current)
+        update = state.update(status, time.monotonic())
+        if update is not None:
+            write_status(*update)
         if once:
             return
         time.sleep(POLL_SECONDS)
