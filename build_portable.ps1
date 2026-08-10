@@ -9,6 +9,20 @@ $packageRoot = Join-Path $projectRoot "release\CodexOLED-Portable"
 $zipPath = Join-Path $projectRoot "release\CodexOLED-Portable-Windows-x64.zip"
 $checksumPath = "$zipPath.sha256"
 
+function Compress-ArchiveWithRetry([string]$Source, [string]$Destination) {
+    for ($attempt = 1; $attempt -le 10; $attempt++) {
+        try {
+            Compress-Archive -Force -Path $Source -DestinationPath $Destination -ErrorAction Stop
+            return
+        } catch {
+            if ($attempt -eq 10) {
+                throw
+            }
+            Start-Sleep -Milliseconds 750
+        }
+    }
+}
+
 & py -m pip install --disable-pip-version-check -q pyinstaller
 if ($LASTEXITCODE -ne 0) {
     throw "Unable to install PyInstaller."
@@ -47,7 +61,7 @@ if (Test-Path -LiteralPath $publicCertificate) {
     Copy-Item -Force $publicCertificate $packageRoot
 }
 
-Compress-Archive -Force -Path (Join-Path $packageRoot "*") -DestinationPath $zipPath
+Compress-ArchiveWithRetry (Join-Path $packageRoot "*") $zipPath
 $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $zipPath).Hash.ToLowerInvariant()
 Set-Content -Encoding ascii -LiteralPath $checksumPath -Value "$hash  CodexOLED-Portable-Windows-x64.zip"
 
