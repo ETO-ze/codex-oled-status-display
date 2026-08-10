@@ -7,15 +7,24 @@ import sys
 from pathlib import Path
 
 
+def app_data_dir() -> Path:
+    """Return the writable per-user directory shared by packaged components."""
+    local_app_data = os.environ.get("LOCALAPPDATA")
+    root = Path(local_app_data) if local_app_data else Path.home() / "AppData" / "Local"
+    root = root / "CodexOLED"
+    root.mkdir(parents=True, exist_ok=True)
+    return root
+
+
 def status_path() -> Path:
     """Return a writable shared status path for this runtime mode."""
     if getattr(sys, "frozen", False):
-        local_app_data = os.environ.get("LOCALAPPDATA")
-        root = Path(local_app_data) if local_app_data else Path.home() / "AppData" / "Local"
-        root = root / "CodexOLED"
-        root.mkdir(parents=True, exist_ok=True)
-        return root / "status.json"
+        return app_data_dir() / "status.json"
     return Path(__file__).with_name("status.json")
+
+
+def log_path() -> Path:
+    return app_data_dir() / "CodexOLED.log"
 
 
 def codex_session_roots() -> tuple[Path, ...]:

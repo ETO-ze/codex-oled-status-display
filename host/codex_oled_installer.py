@@ -7,6 +7,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import queue
 import shutil
 import subprocess
 import tempfile
@@ -20,7 +21,7 @@ REPOSITORY = "ETO-ze/codex-oled-status-display"
 RELEASE_API = f"https://api.github.com/repos/{REPOSITORY}/releases/latest"
 PACKAGE_NAME = "CodexOLED-Portable-Windows-x64.zip"
 CHECKSUM_NAME = f"{PACKAGE_NAME}.sha256"
-USER_AGENT = "CodexOLED-Setup/1.0"
+USER_AGENT = "CodexOLED-Bootstrap/1.0.1"
 
 
 def request_bytes(url: str) -> bytes:
@@ -201,9 +202,12 @@ def run_gui(install_dir: Path) -> None:
     ttk.Checkbutton(frame, text="安装完成后立即运行", variable=launch_var).pack(anchor="w")
     install_button = ttk.Button(frame, text="一键安装")
     install_button.pack(anchor="e", pady=(14, 0))
+    events: queue.Queue[tuple[str, object]] = queue.Queue()
 
     def set_status(message: str) -> None:
-        root.after(0, status_var.set, message)
+        # Tk calls from a worker thread can deadlock on Windows.  The main
+        # event loop polls this queue and performs every UI update itself.
+        events.put(("status", message))
 
     def finish(executable: Path | None, error: Exception | None) -> None:
         progress.stop()
@@ -227,9 +231,23 @@ def run_gui(install_dir: Path) -> None:
         try:
             executable = install_latest(install_dir, set_status)
         except Exception as exc:
-            root.after(0, finish, None, exc)
+            events.put(("done", (None, exc)))
         else:
-            root.after(0, finish, executable, None)
+            events.put(("done", (executable, None)))
+
+    def poll_events() -> None:
+        try:
+            while True:
+                event, value = events.get_nowait()
+                if event == "status":
+                    status_var.set(str(value))
+                elif event == "done":
+                    executable, error = value
+                    finish(executable, error)
+                    return
+        except queue.Empty:
+            pass
+        root.after(50, poll_events)
 
     def start() -> None:
         install_button.configure(state="disabled")
@@ -237,6 +255,7 @@ def run_gui(install_dir: Path) -> None:
         threading.Thread(target=worker, daemon=True).start()
 
     install_button.configure(command=start)
+    root.after(50, poll_events)
     root.mainloop()
 
 
