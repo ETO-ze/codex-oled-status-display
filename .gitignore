@@ -18,6 +18,9 @@ codex_backup/
 *.log
 
 # Build/export output; the native EasyEDA project is intentionally tracked.
+.portable-build/
+.downloader-build/
+release/
 *.zip
 *.gerber
 *.gbr

@@ -6,7 +6,7 @@ boot, the RP2040 accepts one JSON object per USB-CDC serial line, for example:
 """
 
 from machine import Pin, I2C
-from time import sleep_ms, ticks_ms
+from time import sleep_ms, ticks_ms, ticks_diff
 import sys
 
 try:
@@ -26,8 +26,8 @@ from moon_1 import BITMAP as MOON_1
 from moon_2 import BITMAP as MOON_2
 from cat_scene import BITMAP as CAT_SCENE
 from logo import BITMAP as LOGO
-from home import BITMAP as HOME
 from idle_anim import draw_idle_standby, IDLE_FRAME_INTERVAL_MS
+from status_anim import draw_status_animation, STATUS_FRAME_INTERVAL_MS
 
 OLED_WIDTH = 128
 OLED_HEIGHT = 64
@@ -102,20 +102,12 @@ def play_startup(oled):
     sleep_ms(1500)
 
 
-def safe_text(value, limit=15):
+def safe_text(value, limit=42):
     value = str(value).replace("\n", " ").replace("\r", " ")
-    return value[:limit]
-
-
-def draw_status_home(oled, state, address):
-    """Keep the DuskRain home background and paint live status in its centre."""
-    show_frame(oled, HOME)
-    oled.fill_rect(2, 20, 124, 32, 0)
-    oled.text("CODEX " + FRAME_LABELS[state["frame"]], 4, 22, 1)
-    oled.text(safe_text(state["detail"]), 4, 33, 1)
-    link = "USB OK" if state["online"] else "USB WAIT"
-    oled.text(link + " %02X" % address, 4, 44, 1)
-    oled.show()
+    # MicroPython's built-in 8x8 font is ASCII. Keep serial input predictable
+    # and replace unsupported glyphs instead of risking a render exception.
+    return "".join(character if 32 <= ord(character) <= 126 else "?"
+                   for character in value)[:limit]
 
 
 def make_serial_poller():
@@ -146,6 +138,7 @@ def receive_status(poller, state):
                 state["frame"] = frame
                 state["detail"] = detail
                 state["online"] = online
+                state["changed_at"] = ticks_ms()
                 # The desktop sender ignores this line; it is useful for a
                 # deployment check and for diagnosing the USB serial link.
                 print("CODEX ACK", frame, detail)
@@ -169,10 +162,12 @@ def main():
         print("OLED offline:", exc)
     if oled is not None:
         play_startup(oled)
-    state = {"frame": "IDLE", "detail": "SYSTEM READY", "online": False}
+    state = {"frame": "IDLE", "detail": "SYSTEM READY", "online": False,
+             "changed_at": ticks_ms()}
     poller = make_serial_poller()
     print("CODEX OLED READY %02X" % address)
     last_idle_phase = -1
+    last_status_phase = -1
     if oled is not None:
         initial_phase = (ticks_ms() // IDLE_FRAME_INTERVAL_MS) % 4
         draw_idle_standby(oled, initial_phase)
@@ -185,9 +180,15 @@ def main():
             if idle_phase != last_idle_phase:
                 draw_idle_standby(oled, idle_phase)
                 last_idle_phase = idle_phase
-        elif changed:
-            draw_status_home(oled, state, address)
-            last_idle_phase = -1
+            last_status_phase = -1
+        elif oled is not None:
+            now = ticks_ms()
+            elapsed = max(0, ticks_diff(now, state["changed_at"]))
+            status_phase = elapsed // STATUS_FRAME_INTERVAL_MS
+            if changed or status_phase != last_status_phase:
+                draw_status_animation(oled, state, elapsed, 0)
+                last_status_phase = status_phase
+                last_idle_phase = -1
         if changed:
             set_status_leds(leds, state["frame"])
         sleep_ms(25)

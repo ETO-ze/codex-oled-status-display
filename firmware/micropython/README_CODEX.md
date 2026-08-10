@@ -31,4 +31,7 @@ If the screen is physically upside down, set `OLED_ROTATION = 0` in `main.py`.
 
 `IDLE` renders the low-frequency DuskRain standby loop from `idle_anim.py`:
 the cat scene remains on screen while Z characters and stars move through four
-frames at 700 ms intervals.
+frames at 700 ms intervals. The other state scenes live in `status_anim.py`:
+an orbiting idea core for `THINK`, scanner/conveyor motion for `TOOL`, check and
+confetti for `DONE`, and a warning/glitch scene for `ERROR`. Their bottom row is
+a continuous 42-character ASCII activity ticker.

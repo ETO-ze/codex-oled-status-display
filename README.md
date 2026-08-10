@@ -20,6 +20,12 @@ RP2040-Zero，在 1.3 英寸 SH1106 OLED 和三色 LED 上实时显示。
 - **Live Codex status** — `THINK`, `TOOL`, `DONE` and `ERROR` derive from
   local Codex Desktop session events. Intermediate commentary never becomes
   `DONE`.
+- **Current-action ticker** — a 42-character horizontal activity feed reports
+  safe stages such as planning, editing files, running checks and waiting for a
+  process. Prompts, replies, command text and tool arguments are never shown.
+- **Five themed animations** — sleeping-cat standby, orbiting idea particles,
+  an active build conveyor, check-mark confetti and a glitching warning scene
+  make each state visually distinct on the monochrome display.
 - **DuskRain home page** — supplied SH1106 startup animation is preserved, then
   a compact live status panel is rendered over the home screen.
 - **Cat-nap standby loop** — after `DONE` remains visible for 12 seconds, the
@@ -98,6 +104,46 @@ unplugged and reinserted, it re-enumerates the USB device every 1.5 seconds and
 resends the current Codex state automatically. Use `-Port COM20` to override
 automatic detection.
 
+To start the bridge automatically whenever the current Windows user signs in,
+install the included Startup-folder shortcut once:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\host\install_autostart.ps1
+```
+
+Automatic port detection is recommended because Windows may assign a different
+COM number after moving the device. To pin a port, append `-Port COM7`. Remove
+the startup entry with `host\uninstall_autostart.ps1`.
+
+### Portable Windows package
+
+Run `build_portable.ps1` to produce a standalone Windows executable and ZIP:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\build_portable.ps1
+```
+
+The resulting `release/CodexOLED-Portable-Windows-x64.zip` can be copied to a
+different Windows x64 computer. The user only needs to connect the programmed
+RP2040-Zero and double-click `CodexOLED.exe`; Python, pip and a fixed COM number
+are not required. The package also contains an optional current-user sign-in
+startup installer.
+
+The portable executable starts hidden in the Windows notification area. Its
+cat tray icon can show or hide the desktop preview and exit the application.
+For self-signing and trusted public distribution options, see
+[`docs/SIGNING.md`](docs/SIGNING.md).
+
+### One-click downloader
+
+Run `build_downloader.ps1` to create
+`release/CodexOLED-Setup-Windows-x64.exe`. This single-file installer downloads
+the latest GitHub Release, requires and verifies the matching SHA-256 sidecar,
+installs under `%LOCALAPPDATA%\CodexOLED`, optionally creates the current-user
+startup shortcut, and launches the app. A valid Release must contain both
+`CodexOLED-Portable-Windows-x64.zip` and
+`CodexOLED-Portable-Windows-x64.zip.sha256`.
+
 ## Repository layout
 
 ```text
@@ -120,6 +166,10 @@ The USB payload is one UTF-8 JSON object per newline at 115200 baud:
 Normal frames are `IDLE`, `THINK`, `TOOL`, `DONE` and `ERROR`. The additional
 `TEST` frame turns on all three LEDs for assembly checks. The RP2040 sends a
 `CODEX ACK ...` line after accepting a changed status.
+
+For non-idle states, `detail` is rendered as a continuous horizontal ticker.
+The local bridge derives this label from a fixed allowlist of activity classes;
+it does not forward session text or tool parameters to the serial device.
 
 ## Verification
 

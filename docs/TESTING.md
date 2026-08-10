@@ -14,5 +14,9 @@ The following checks were completed on the assembled RP2040 connection:
 | USB recovery | A simulated serial write failure released the old handle; automatic discovery reconnected on a replacement COM port and resent the state. |
 | Startup timing | After a real COM20 reset, SH1106 was detected at `0x3C`; repeated status heartbeats survived the startup animation and received `CODEX ACK TOOL HEARTBEAT TEST`. |
 | Standby animation | `idle_anim.py` passed all four-frame framebuffer render checks; deployed COM20 firmware detected `0x3C` and acknowledged `IDLE / CAT NAPPING`. |
+| Activity privacy | Tool arguments and unknown tool names are reduced to fixed allowlisted labels; successful tool output preserves the active label. |
+| Animated status scenes | Host-side render tests covered `THINK`, `TOOL`, `DONE`, `ERROR`, and `TEST`, including seamless long-text ticker drawing. |
+| COM7 deployment | Updated `main.py` and `status_anim.py` were deployed to the RP2040; all five normal states returned `CODEX ACK`, including a 39-character tool activity. |
+| Portable Windows build | A 64-bit one-file `CodexOLED.exe` launched without the source Python entry points, discovered the relocated Codex session root, created its LocalAppData status file and acquired COM7. |
 
 For board-level fabrication checks, see [../TEST_REPORT.md](../TEST_REPORT.md).
