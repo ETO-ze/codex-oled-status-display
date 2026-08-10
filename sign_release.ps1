@@ -8,6 +8,9 @@ $ErrorActionPreference = "Stop"
 $projectRoot = $PSScriptRoot
 $executable = Join-Path $projectRoot "release\CodexOLED-Portable\CodexOLED.exe"
 $zipPath = Join-Path $projectRoot "release\CodexOLED-Portable-Windows-x64.zip"
+$zipChecksumPath = "$zipPath.sha256"
+$setupExecutable = Join-Path $projectRoot "release\CodexOLED-Setup-Windows-x64.exe"
+$setupChecksumPath = "$setupExecutable.sha256"
 
 if (-not (Test-Path -LiteralPath $executable)) {
     throw "Build the portable package before signing it: $executable"
@@ -20,25 +23,41 @@ if (-not $signTool) {
     throw "SignTool was not found. Install the Windows SDK Signing Tools feature."
 }
 
-& $signTool sign /sha1 $CertificateThumbprint /fd SHA256 /d "Codex OLED Status Display" $executable
-if ($LASTEXITCODE -ne 0) {
-    throw "Signing failed."
-}
-
-& $signTool timestamp /tr $TimestampUrl /td SHA256 $executable
-if ($LASTEXITCODE -ne 0) {
-    throw "Timestamping failed."
-}
-
-& $signTool verify /pa /v $executable
-if ($LASTEXITCODE -ne 0) {
-    $signature = Get-AuthenticodeSignature -LiteralPath $executable
-    if (-not $signature.SignerCertificate -or -not $signature.TimeStamperCertificate) {
-        throw "Signature verification failed."
+function Protect-Executable([string]$Path, [string]$Description) {
+    & $signTool sign /sha1 $CertificateThumbprint /fd SHA256 /d $Description $Path
+    if ($LASTEXITCODE -ne 0) {
+        throw "Signing failed: $Path"
     }
-    Write-Warning "The signature and timestamp are present, but this computer does not trust the self-signed publisher root."
+
+    & $signTool timestamp /tr $TimestampUrl /td SHA256 $Path
+    if ($LASTEXITCODE -ne 0) {
+        throw "Timestamping failed: $Path"
+    }
+
+    & $signTool verify /pa /v $Path
+    if ($LASTEXITCODE -ne 0) {
+        $signature = Get-AuthenticodeSignature -LiteralPath $Path
+        if (-not $signature.SignerCertificate -or -not $signature.TimeStamperCertificate) {
+            throw "Signature verification failed: $Path"
+        }
+        Write-Warning "The signature and timestamp are present, but this computer does not trust the self-signed publisher root."
+    }
+}
+
+Protect-Executable $executable "Codex OLED Status Display"
+if (Test-Path -LiteralPath $setupExecutable) {
+    Protect-Executable $setupExecutable "Codex OLED Setup"
 }
 
 Compress-Archive -Force -Path (Join-Path $projectRoot "release\CodexOLED-Portable\*") -DestinationPath $zipPath
+$zipHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $zipPath).Hash.ToLowerInvariant()
+Set-Content -Encoding ascii -LiteralPath $zipChecksumPath -Value "$zipHash  CodexOLED-Portable-Windows-x64.zip"
+if (Test-Path -LiteralPath $setupExecutable) {
+    $setupHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $setupExecutable).Hash.ToLowerInvariant()
+    Set-Content -Encoding ascii -LiteralPath $setupChecksumPath -Value "$setupHash  CodexOLED-Setup-Windows-x64.exe"
+}
 Write-Output "Signed executable: $executable"
 Write-Output "Repacked archive: $zipPath"
+if (Test-Path -LiteralPath $setupExecutable) {
+    Write-Output "Signed downloader: $setupExecutable"
+}

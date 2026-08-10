@@ -134,6 +134,16 @@ cat tray icon can show or hide the desktop preview and exit the application.
 For self-signing and trusted public distribution options, see
 [`docs/SIGNING.md`](docs/SIGNING.md).
 
+### One-click downloader
+
+Run `build_downloader.ps1` to create
+`release/CodexOLED-Setup-Windows-x64.exe`. This single-file installer downloads
+the latest GitHub Release, requires and verifies the matching SHA-256 sidecar,
+installs under `%LOCALAPPDATA%\CodexOLED`, optionally creates the current-user
+startup shortcut, and launches the app. A valid Release must contain both
+`CodexOLED-Portable-Windows-x64.zip` and
+`CodexOLED-Portable-Windows-x64.zip.sha256`.
+
 ## Repository layout
 
 ```text

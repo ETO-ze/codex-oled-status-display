@@ -7,6 +7,7 @@ $workRoot = Join-Path $buildRoot "work"
 $specRoot = Join-Path $buildRoot "spec"
 $packageRoot = Join-Path $projectRoot "release\CodexOLED-Portable"
 $zipPath = Join-Path $projectRoot "release\CodexOLED-Portable-Windows-x64.zip"
+$checksumPath = "$zipPath.sha256"
 
 & py -m pip install --disable-pip-version-check -q pyinstaller
 if ($LASTEXITCODE -ne 0) {
@@ -47,6 +48,9 @@ if (Test-Path -LiteralPath $publicCertificate) {
 }
 
 Compress-Archive -Force -Path (Join-Path $packageRoot "*") -DestinationPath $zipPath
+$hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $zipPath).Hash.ToLowerInvariant()
+Set-Content -Encoding ascii -LiteralPath $checksumPath -Value "$hash  CodexOLED-Portable-Windows-x64.zip"
 
 Write-Output "Portable executable: $(Join-Path $packageRoot 'CodexOLED.exe')"
 Write-Output "Portable package: $zipPath"
+Write-Output "Portable checksum: $checksumPath"
