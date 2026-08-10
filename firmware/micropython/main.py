@@ -81,9 +81,9 @@ def create_leds():
     return leds
 
 
-def set_status_leds(leds, frame):
+def set_status_leds(leds, frame, online):
     red, yellow, green = leds
-    red_level, yellow_level, green_level = status_led_values(frame)
+    red_level, yellow_level, green_level = status_led_values(frame, online)
     red.value(red_level)
     yellow.value(yellow_level)
     green.value(green_level)
@@ -174,7 +174,7 @@ def main():
         initial_phase = (ticks_ms() // IDLE_FRAME_INTERVAL_MS) % 4
         draw_idle_standby(oled, initial_phase)
         last_idle_phase = initial_phase
-    set_status_leds(leds, state["frame"])
+    set_status_leds(leds, state["frame"], state["online"])
     while True:
         changed = receive_status(poller, state)
         if oled is not None and state["frame"] == "IDLE":
@@ -192,7 +192,7 @@ def main():
                 last_status_phase = status_phase
                 last_idle_phase = -1
         if changed:
-            set_status_leds(leds, state["frame"])
+            set_status_leds(leds, state["frame"], state["online"])
         sleep_ms(25)
 
 

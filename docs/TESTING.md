@@ -23,7 +23,9 @@ The following checks were completed on the assembled RP2040 connection:
 | Installed device ACK | Direct serial testing of the installed setup returned `CODEX ACK` for `IDLE`, `THINK`, `TOOL`, `DONE`, and `ERROR`. |
 | Single instance | A duplicate installed launch exited through the named mutex while the original tray runtime remained connected. |
 | Bootstrap freeze | Background Tk calls were replaced by a worker-event queue polled by the main UI thread; the standard installer embeds the runtime and needs no network during installation. |
-| Control center | The installed v1.0.2 desktop shortcut revealed the already-running hidden instance; the dashboard reported COM7 connected and displayed live Codex activity without creating a second runtime. |
-| Idle green LED | COM7 firmware acknowledged `IDLE / GREEN STANDBY TEST`; a direct GP2 read returned active-low level `0`, confirming that green stays on throughout standby. |
+| Control center | The installed v1.0.3 desktop shortcut revealed the already-running hidden instance; the dashboard reported COM7 connected and displayed live Codex activity without creating a second runtime. |
+| Offline indicators | With no desktop publisher connected, COM7 directly returned active-low RGB levels `1,1,1`, confirming that all three LEDs stay off. |
+| Connected idle indicator | With Codex connected and the aggregate state idle, COM7 returned `1,1,0`, confirming that only green is lit. |
+| Multi-project active indicator | An older active project beat a newer completed project in the aggregate state; the installed v1.0.3 runtime published `TOOL`, connected COM7, and the board returned `1,0,1`, confirming that only yellow is lit. |
 
 For board-level fabrication checks, see [../TEST_REPORT.md](../TEST_REPORT.md).

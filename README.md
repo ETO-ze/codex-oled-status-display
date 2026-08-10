@@ -31,7 +31,8 @@ RP2040-Zero，在 1.3 英寸 SH1106 OLED 和三色 LED 上实时显示。
 - **Cat-nap standby loop** — after `DONE` remains visible for 12 seconds, the
   bridge enters `IDLE` and the OLED shows a four-frame sleeping-cat, drifting-Z
   and twinkling-star animation until the next Codex event.
-- **Three hardware indicators** — red fault, yellow active and green complete
+- **Three hardware indicators** — red fault, yellow while any project is active,
+  and green only when Codex is connected and all recent projects are idle
   LEDs are controlled by GP0/GP1/GP2.
 - **Local preview** — a Windows always-on-top preview mirrors the compact
   display and publishes the same newline-delimited JSON to the board.

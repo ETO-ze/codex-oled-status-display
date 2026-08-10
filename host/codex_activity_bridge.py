@@ -1,7 +1,7 @@
 """Publish local Codex Desktop activity to the OLED status file.
 
-This is intentionally a local-only adapter.  It watches the newest Codex
-session JSONL file and writes only a generic activity label to status.json;
+This is intentionally a local-only adapter.  It watches recent Codex session
+JSONL files and writes only a generic aggregate activity label to status.json;
 conversation text, tool arguments and tool output never leave the computer.
 """
 from __future__ import annotations
@@ -25,6 +25,7 @@ STATUS_PATH = status_path()
 POLL_SECONDS = 0.25
 TAIL_BYTES = 128 * 1024
 DONE_TO_IDLE_SECONDS = 12.0
+ACTIVE_SESSION_STALE_SECONDS = 30 * 60.0
 
 
 TOOL_ACTIVITY_MARKERS = (
@@ -99,48 +100,50 @@ def status_from_record(record: dict[str, Any]) -> tuple[str, str] | None:
     return None
 
 
+def aggregate_session_statuses(
+    statuses: list[tuple[tuple[str, str], float]],
+) -> tuple[str, str] | None:
+    """Prefer any active project over newer completed or idle projects."""
+    active = [item for item in statuses if item[0][0] in {"ERROR", "TOOL", "THINK"}]
+    if active:
+        return max(active, key=lambda item: item[1])[0]
+    completed = [item for item in statuses if item[0][0] == "DONE"]
+    if completed:
+        return max(completed, key=lambda item: item[1])[0]
+    idle = [item for item in statuses if item[0][0] == "IDLE"]
+    return max(idle, key=lambda item: item[1])[0] if idle else None
+
+
 class CodexSessionFollower:
     def __init__(self) -> None:
-        self.path: Path | None = None
-        self.offset = 0
+        self.offsets: dict[Path, int] = {}
+        self.statuses: dict[Path, tuple[str, str]] = {}
+        self.modified: dict[Path, float] = {}
 
     @staticmethod
-    def newest_session() -> Path | None:
-        newest: Path | None = None
-        newest_time = -1.0
+    def recent_sessions() -> dict[Path, float]:
+        cutoff = time.time() - ACTIVE_SESSION_STALE_SECONDS
+        recent: dict[Path, float] = {}
         for root in CODEX_SESSIONS:
             try:
                 for item in root.rglob("*.jsonl"):
                     modified = item.stat().st_mtime
-                    if modified > newest_time:
-                        newest = item
-                        newest_time = modified
+                    if modified >= cutoff:
+                        recent[item] = modified
             except (FileNotFoundError, OSError):
                 continue
-        return newest
+        return recent
 
-    def read_updates(self) -> list[dict[str, Any]]:
-        latest = self.newest_session()
-        if latest is None:
-            return []
-        try:
-            size = latest.stat().st_size
-        except OSError:
-            return []
-
-        changed_file = latest != self.path
-        if changed_file:
-            self.path = latest
-            self.offset = max(0, size - TAIL_BYTES)
-
-        if size < self.offset:
-            self.offset = 0
-
+    def read_path_updates(self, path: Path) -> list[dict[str, Any]]:
         records: list[dict[str, Any]] = []
         try:
-            with latest.open("r", encoding="utf-8", errors="replace") as source:
-                source.seek(self.offset)
-                if self.offset:
+            size = path.stat().st_size
+            offset = self.offsets.get(path, max(0, size - TAIL_BYTES))
+            if size < offset:
+                offset = 0
+            with path.open("r", encoding="utf-8", errors="replace") as source:
+                source.seek(offset)
+                if offset:
                     source.readline()  # omit a possible partial first JSON line
                 for line in source:
                     try:
@@ -149,10 +152,29 @@ class CodexSessionFollower:
                         continue
                     if isinstance(decoded, dict):
                         records.append(decoded)
-                self.offset = source.tell()
+                self.offsets[path] = source.tell()
         except OSError:
             return []
         return records
+
+    def read_status(self) -> tuple[str, str] | None:
+        recent = self.recent_sessions()
+        for path, modified in recent.items():
+            mapped = latest_status(self.read_path_updates(path))
+            if mapped is not None:
+                self.statuses[path] = mapped
+            self.modified[path] = modified
+
+        stale = set(self.offsets) - set(recent)
+        for path in stale:
+            self.offsets.pop(path, None)
+            self.statuses.pop(path, None)
+            self.modified.pop(path, None)
+
+        return aggregate_session_statuses([
+            (status, self.modified.get(path, 0.0))
+            for path, status in self.statuses.items()
+        ])
 
 
 def write_status(frame: str, detail: str) -> None:
@@ -182,7 +204,7 @@ def run_bridge(once: bool = False) -> None:
     current: tuple[str, str] | None = None
     done_since: float | None = None
     while True:
-        status = latest_status(follower.read_updates())
+        status = follower.read_status()
         if status is not None and status != current:
             write_status(*status)
             current = status
