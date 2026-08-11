@@ -15,10 +15,18 @@ TICKER_STEP_MS = 45
 TICKER_GAP_PX = 24
 
 
-def _header(oled, label, online, phase):
+def active_count_label(online, active_count):
+    if not online:
+        return "--"
+    active_count = max(0, int(active_count))
+    return "T99+" if active_count > 99 else "T%d" % active_count
+
+
+def _header(oled, label, online, phase, active_count):
     oled.text(label, 2, 1, 1)
     oled.hline(0, 10, 128, 1)
-    oled.text("USB" if online else "WAIT", 94, 1, 1)
+    count_label = active_count_label(online, active_count)
+    oled.text(count_label, 126 - len(count_label) * 8, 1, 1)
 
 
 def _cat_badge(oled):
@@ -114,7 +122,7 @@ def draw_status_animation(oled, state, now_ms, changed_at_ms):
     phase = elapsed // STATUS_FRAME_INTERVAL_MS
     oled.fill(0)
     frame = state["frame"]
-    _header(oled, frame, state["online"], phase)
+    _header(oled, frame, state["online"], phase, state.get("active_count", 0))
     if frame == "THINK":
         _think(oled, phase)
     elif frame == "TOOL":

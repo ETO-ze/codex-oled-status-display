@@ -42,6 +42,22 @@ class StatusAnimationTests(unittest.TestCase):
         status_anim.draw_status_animation(oled, state, 280, 0)
         self.assertIn(("blit", (status_anim.CAT_FRAME, 84, 12, 0)), oled.calls)
 
+    def test_header_replaces_usb_with_active_task_count(self):
+        oled = FakeOled()
+        state = {
+            "frame": "TOOL",
+            "detail": "BUILDING",
+            "online": True,
+            "active_count": 3,
+        }
+        status_anim.draw_status_animation(oled, state, 280, 0)
+        self.assertIn(("text", ("T3", 110, 1, 1)), oled.calls)
+        self.assertNotIn(("text", ("USB", 94, 1, 1)), oled.calls)
+
+    def test_header_marks_offline_without_a_task_count(self):
+        self.assertEqual(status_anim.active_count_label(False, 7), "--")
+        self.assertEqual(status_anim.active_count_label(True, 120), "T99+")
+
 
 if __name__ == "__main__":
     unittest.main()

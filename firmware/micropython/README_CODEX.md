@@ -8,7 +8,7 @@ module's built-in USB-C serial connection.
 The Windows host already sends the required protocol:
 
 ```json
-{"frame":"TOOL","detail":"Routing PCB","online":true}
+{"frame":"TOOL","detail":"Routing PCB","online":true,"active_count":2}
 ```
 
 Supported normal `frame` values are `IDLE`, `THINK`, `TOOL`, `DONE`, and
@@ -26,7 +26,8 @@ input is shown as `BAD SERIAL` and lights the red LED.
 | Green complete LED | GP2 | LED_GREEN_CTL |
 
 The three status LEDs are active-low. The firmware lights red for `ERROR`,
-yellow for `THINK`/`TOOL`, green for `DONE`, and leaves all LEDs off in `IDLE`.
+yellow for `THINK`/`TOOL`, and green for both `IDLE` and `DONE` only while the
+desktop reports Codex online. Offline standby leaves every status LED off.
 If the screen is physically upside down, set `OLED_ROTATION = 0` in `main.py`.
 
 `IDLE` renders the low-frequency DuskRain standby loop from `idle_anim.py`:

@@ -44,8 +44,21 @@ def codex_session_roots() -> tuple[Path, ...]:
     seen: set[str] = set()
     for home in homes:
         session_root = home / "sessions"
-        key = os.path.normcase(os.path.abspath(str(session_root)))
+        key = os.path.normcase(os.path.realpath(str(session_root)))
         if key not in seen:
             seen.add(key)
             roots.append(session_root)
     return tuple(roots)
+
+
+def codex_state_databases() -> tuple[Path, ...]:
+    """Return Codex Desktop thread indexes beside the configured homes."""
+    databases: list[Path] = []
+    seen: set[str] = set()
+    for session_root in codex_session_roots():
+        database = session_root.parent / "state_5.sqlite"
+        key = os.path.normcase(os.path.realpath(str(database)))
+        if key not in seen:
+            seen.add(key)
+            databases.append(database)
+    return tuple(databases)

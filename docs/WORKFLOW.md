@@ -47,7 +47,8 @@ Each normal state has its own animation theme:
 | `ERROR` | Warning triangle with a restrained glitch pulse |
 
 Non-idle scenes share a continuous bottom ticker for the current safe activity
-label and a top-right USB/Codex online indicator.
+label and a top-right active-task counter (`T0`, `T1`, `T2`, and so on).
+When Codex is offline, the counter position displays `--`.
 
 ## Start it
 

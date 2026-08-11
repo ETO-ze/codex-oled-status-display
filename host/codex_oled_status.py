@@ -10,6 +10,7 @@ import subprocess
 import time
 import tkinter as tk
 from pathlib import Path
+from typing import Any
 
 try:
     from runtime_paths import log_path, show_request_path, status_path
@@ -38,16 +39,21 @@ def codex_running() -> bool:
     return "codex.exe" in completed.stdout.lower()
 
 
-def read_status() -> dict[str, str]:
+def read_status() -> dict[str, Any]:
     try:
         status = json.loads(STATUS_PATH.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
         status = {"frame": "ERROR", "detail": "No status.json"}
     frame = str(status.get("frame", "ERROR")).upper()
+    try:
+        active_count = max(0, int(status.get("active_count", 0)))
+    except (TypeError, ValueError):
+        active_count = 0
     return {
         "frame": frame if frame in FRAMES else "ERROR",
         "detail": str(status.get("detail", ""))[:42],
         "updated_at": str(status.get("updated_at", "")),
+        "active_count": active_count,
     }
 
 
@@ -288,10 +294,15 @@ class StatusWindow:
             print(f"RP2040 not ready ({candidate}): {exc}")
             return False
 
-    def publish(self, status: dict[str, str], online: bool) -> None:
+    def publish(self, status: dict[str, Any], online: bool) -> None:
         if not self.ensure_serial():
             return
-        wire = json.dumps({"frame": status["frame"], "detail": status["detail"], "online": online})
+        wire = json.dumps({
+            "frame": status["frame"],
+            "detail": status["detail"],
+            "online": online,
+            "active_count": status["active_count"],
+        })
         now = time.monotonic()
         # A USB open can reset the RP2040. Keep a small heartbeat until its
         # startup animation ends, and thereafter to recover from any reset.
@@ -305,7 +316,7 @@ class StatusWindow:
                 print(f"RP2040 disconnected: {exc}")
                 self.disconnect_serial()
 
-    def draw(self, status: dict[str, str], online: bool) -> None:
+    def draw(self, status: dict[str, Any], online: bool) -> None:
         name, accent = FRAMES[status["frame"]]
         c = self.canvas
         c.delete("all")
@@ -314,6 +325,9 @@ class StatusWindow:
         dot = "\u25cf" if online else "\u25cb"
         c.create_text(11 * SCALE, 12 * SCALE, anchor="w", text=f"{dot} CODEX", fill=accent,
                       font=("Consolas", 9 * SCALE, "bold"))
+        count_text = "--" if not online else f"T{status['active_count']}"
+        c.create_text(117 * SCALE, 12 * SCALE, anchor="e", text=count_text, fill=accent,
+                      font=("Consolas", 7 * SCALE, "bold"))
         c.create_text(11 * SCALE, 27 * SCALE, anchor="w", text=name, fill="#d8f7cf",
                       font=("Consolas", 14 * SCALE, "bold"))
         c.create_text(11 * SCALE, 44 * SCALE, anchor="w", text=status["detail"][:23], fill="#d8f7cf",

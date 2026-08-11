@@ -2,7 +2,7 @@
 
 The supplied DuskRain startup animation and home screen are preserved. After
 boot, the RP2040 accepts one JSON object per USB-CDC serial line, for example:
-    {"frame":"TOOL","detail":"Routing PCB","online":true}
+    {"frame":"TOOL","detail":"Routing PCB","online":true,"active_count":2}
 """
 
 from machine import Pin, I2C
@@ -28,6 +28,7 @@ from cat_scene import BITMAP as CAT_SCENE
 from logo import BITMAP as LOGO
 from idle_anim import draw_idle_standby, IDLE_FRAME_INTERVAL_MS
 from status_anim import draw_status_animation, STATUS_FRAME_INTERVAL_MS
+from status_led import status_led_values
 
 OLED_WIDTH = 128
 OLED_HEIGHT = 64
@@ -80,11 +81,12 @@ def create_leds():
     return leds
 
 
-def set_status_leds(leds, frame):
+def set_status_leds(leds, frame, online):
     red, yellow, green = leds
-    red.value(0 if frame == "ERROR" or frame == "TEST" else 1)
-    yellow.value(0 if frame == "THINK" or frame == "TOOL" or frame == "TEST" else 1)
-    green.value(0 if frame == "DONE" or frame == "TEST" else 1)
+    red_level, yellow_level, green_level = status_led_values(frame, online)
+    red.value(red_level)
+    yellow.value(yellow_level)
+    green.value(green_level)
 
 
 def play_startup(oled):
@@ -134,19 +136,27 @@ def receive_status(poller, state):
                 frame = "ERROR"
             detail = safe_text(message.get("detail", state["detail"]))
             online = bool(message.get("online", False))
-            if frame != state["frame"] or detail != state["detail"] or online != state["online"]:
+            try:
+                active_count = max(0, min(999, int(message.get("active_count", 0))))
+            except (TypeError, ValueError):
+                active_count = 0
+            if (frame != state["frame"] or detail != state["detail"]
+                    or online != state["online"]
+                    or active_count != state["active_count"]):
                 state["frame"] = frame
                 state["detail"] = detail
                 state["online"] = online
+                state["active_count"] = active_count
                 state["changed_at"] = ticks_ms()
                 # The desktop sender ignores this line; it is useful for a
                 # deployment check and for diagnosing the USB serial link.
-                print("CODEX ACK", frame, detail)
+                print("CODEX ACK", frame, detail, "TASKS", active_count)
                 changed = True
         except Exception as exc:
             state["frame"] = "ERROR"
             state["detail"] = "BAD SERIAL"
             state["online"] = False
+            state["active_count"] = 0
             print("status parse error:", exc)
             changed = True
     return changed
@@ -163,6 +173,7 @@ def main():
     if oled is not None:
         play_startup(oled)
     state = {"frame": "IDLE", "detail": "SYSTEM READY", "online": False,
+             "active_count": 0,
              "changed_at": ticks_ms()}
     poller = make_serial_poller()
     print("CODEX OLED READY %02X" % address)
@@ -172,7 +183,7 @@ def main():
         initial_phase = (ticks_ms() // IDLE_FRAME_INTERVAL_MS) % 4
         draw_idle_standby(oled, initial_phase)
         last_idle_phase = initial_phase
-    set_status_leds(leds, state["frame"])
+    set_status_leds(leds, state["frame"], state["online"])
     while True:
         changed = receive_status(poller, state)
         if oled is not None and state["frame"] == "IDLE":
@@ -190,7 +201,7 @@ def main():
                 last_status_phase = status_phase
                 last_idle_phase = -1
         if changed:
-            set_status_leds(leds, state["frame"])
+            set_status_leds(leds, state["frame"], state["online"])
         sleep_ms(25)
 
 
