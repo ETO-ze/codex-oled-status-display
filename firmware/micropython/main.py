@@ -2,7 +2,7 @@
 
 The supplied DuskRain startup animation and home screen are preserved. After
 boot, the RP2040 accepts one JSON object per USB-CDC serial line, for example:
-    {"frame":"TOOL","detail":"Routing PCB","online":true}
+    {"frame":"TOOL","detail":"Routing PCB","online":true,"active_count":2}
 """
 
 from machine import Pin, I2C
@@ -136,19 +136,27 @@ def receive_status(poller, state):
                 frame = "ERROR"
             detail = safe_text(message.get("detail", state["detail"]))
             online = bool(message.get("online", False))
-            if frame != state["frame"] or detail != state["detail"] or online != state["online"]:
+            try:
+                active_count = max(0, min(999, int(message.get("active_count", 0))))
+            except (TypeError, ValueError):
+                active_count = 0
+            if (frame != state["frame"] or detail != state["detail"]
+                    or online != state["online"]
+                    or active_count != state["active_count"]):
                 state["frame"] = frame
                 state["detail"] = detail
                 state["online"] = online
+                state["active_count"] = active_count
                 state["changed_at"] = ticks_ms()
                 # The desktop sender ignores this line; it is useful for a
                 # deployment check and for diagnosing the USB serial link.
-                print("CODEX ACK", frame, detail)
+                print("CODEX ACK", frame, detail, "TASKS", active_count)
                 changed = True
         except Exception as exc:
             state["frame"] = "ERROR"
             state["detail"] = "BAD SERIAL"
             state["online"] = False
+            state["active_count"] = 0
             print("status parse error:", exc)
             changed = True
     return changed
@@ -165,6 +173,7 @@ def main():
     if oled is not None:
         play_startup(oled)
     state = {"frame": "IDLE", "detail": "SYSTEM READY", "online": False,
+             "active_count": 0,
              "changed_at": ticks_ms()}
     poller = make_serial_poller()
     print("CODEX OLED READY %02X" % address)

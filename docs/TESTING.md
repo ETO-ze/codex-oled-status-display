@@ -31,5 +31,9 @@ The following checks were completed on the assembled RP2040 connection:
 | Session-root deduplication | The configured `D:\CodexData\.codex` root and the user-profile junction resolved to one canonical session root instead of scanning every rollout twice. |
 | Stable completion transition | Regression tests confirmed that an unchanged completed task publishes `DONE`, transitions once to `IDLE` after 12 seconds, and never replays the stale `DONE`. |
 | Installed v1.0.4 end-to-end | The installed aggregate published `TOOL / RUNNING PROJECT CHECKS`, automatically connected COM7, and a direct active-low RGB read returned `1,0,1` (yellow only). |
+| Active task count aggregation | A live three-session snapshot returned `TOOL / RUNNING PROJECT CHECKS / 3`; completed and error sessions are excluded from the executing count. |
+| OLED task counter render | Render tests confirmed that the former `USB` position shows right-aligned `T3`, offline shows `--`, and counts over 99 clamp to `T99+`. |
+| COM7 task counter protocol | Updated firmware returned `CODEX ACK TOOL COUNT DISPLAY TEST TASKS 3`, confirming that `active_count` reached the RP2040. |
+| Installed v1.0.5 end-to-end | The signed v1.0.5 installer completed with exit code 0; its runtime published `active_count` in `status.json`, automatically connected COM7, and logged live count changes. |
 
 For board-level fabrication checks, see [../TEST_REPORT.md](../TEST_REPORT.md).

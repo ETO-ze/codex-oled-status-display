@@ -23,6 +23,8 @@ RP2040-Zero，在 1.3 英寸 SH1106 OLED 和三色 LED 上实时显示。
 - **Current-action ticker** — a 42-character horizontal activity feed reports
   safe stages such as planning, editing files, running checks and waiting for a
   process. Prompts, replies, command text and tool arguments are never shown.
+- **Active task counter** — the OLED's top-right corner shows `T0`, `T1`,
+  `T2` and so on for the number of Codex tasks currently executing.
 - **Five themed animations** — sleeping-cat standby, orbiting idea particles,
   an active build conveyor, check-mark confetti and a glitching warning scene
   make each state visually distinct on the monochrome display.
@@ -177,7 +179,7 @@ docs/                       Assembly, workflow, verification and images
 The USB payload is one UTF-8 JSON object per newline at 115200 baud:
 
 ```json
-{"frame":"TOOL","detail":"TOOL EXEC","online":true}
+{"frame":"TOOL","detail":"TOOL EXEC","online":true,"active_count":2}
 ```
 
 Normal frames are `IDLE`, `THINK`, `TOOL`, `DONE` and `ERROR`. The additional

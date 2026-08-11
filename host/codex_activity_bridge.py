@@ -104,16 +104,22 @@ def status_from_record(record: dict[str, Any]) -> tuple[str, str] | None:
 
 def aggregate_session_statuses(
     statuses: list[tuple[tuple[str, str], float]],
-) -> tuple[str, str] | None:
-    """Prefer any active project over newer completed or idle projects."""
+) -> tuple[str, str, int] | None:
+    """Return the visible state plus the number of executing projects."""
     active = [item for item in statuses if item[0][0] in {"ERROR", "TOOL", "THINK"}]
+    active_count = sum(item[0][0] in {"TOOL", "THINK"} for item in statuses)
     if active:
-        return max(active, key=lambda item: item[1])[0]
+        selected = max(active, key=lambda item: item[1])[0]
+        return selected[0], selected[1], active_count
     completed = [item for item in statuses if item[0][0] == "DONE"]
     if completed:
-        return max(completed, key=lambda item: item[1])[0]
+        selected = max(completed, key=lambda item: item[1])[0]
+        return selected[0], selected[1], active_count
     idle = [item for item in statuses if item[0][0] == "IDLE"]
-    return max(idle, key=lambda item: item[1])[0] if idle else None
+    if idle:
+        selected = max(idle, key=lambda item: item[1])[0]
+        return selected[0], selected[1], active_count
+    return None
 
 
 class CodexSessionFollower:
@@ -202,7 +208,7 @@ class CodexSessionFollower:
             return []
         return records
 
-    def read_status(self) -> tuple[str, str] | None:
+    def read_status(self) -> tuple[str, str, int] | None:
         recent = self.recent_sessions()
         for path, modified in recent.items():
             mapped = latest_status(self.read_path_updates(path))
@@ -222,17 +228,18 @@ class CodexSessionFollower:
         ])
 
 
-def write_status(frame: str, detail: str) -> None:
+def write_status(frame: str, detail: str, active_count: int) -> None:
     payload = {
         "frame": frame,
         "detail": detail[:42],
+        "active_count": max(0, int(active_count)),
         "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "source": "local-codex-session",
     }
     temporary = STATUS_PATH.with_suffix(".json.tmp")
     temporary.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     os.replace(temporary, STATUS_PATH)
-    print("%s: %s" % (frame, detail), flush=True)
+    print("%s [%d active]: %s" % (frame, active_count, detail), flush=True)
 
 
 def latest_status(records: list[dict[str, Any]]) -> tuple[str, str] | None:
@@ -248,13 +255,13 @@ class BridgeState:
     """Convert raw aggregate status into stable DONE-to-IDLE transitions."""
 
     def __init__(self) -> None:
-        self.observed: tuple[str, str] | None = None
-        self.published: tuple[str, str] | None = None
+        self.observed: tuple[str, str, int] | None = None
+        self.published: tuple[str, str, int] | None = None
         self.done_since: float | None = None
 
     def update(
-        self, status: tuple[str, str] | None, now: float
-    ) -> tuple[str, str] | None:
+        self, status: tuple[str, str, int] | None, now: float
+    ) -> tuple[str, str, int] | None:
         if status != self.observed:
             self.observed = status
             if status is None:
@@ -268,7 +275,7 @@ class BridgeState:
             and self.done_since is not None
             and now - self.done_since >= DONE_TO_IDLE_SECONDS
         ):
-            self.published = ("IDLE", "CAT NAPPING")
+            self.published = ("IDLE", "CAT NAPPING", status[2])
             self.done_since = None
             return self.published
         return None

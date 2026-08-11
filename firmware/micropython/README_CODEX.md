@@ -8,7 +8,7 @@ module's built-in USB-C serial connection.
 The Windows host already sends the required protocol:
 
 ```json
-{"frame":"TOOL","detail":"Routing PCB","online":true}
+{"frame":"TOOL","detail":"Routing PCB","online":true,"active_count":2}
 ```
 
 Supported normal `frame` values are `IDLE`, `THINK`, `TOOL`, `DONE`, and
