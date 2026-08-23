@@ -1,0 +1,9 @@
+# Per-machine runtime data: it can contain the selected serial device and Wi-Fi metadata.
+runtime/
+*.log
+*.json
+
+# Build products are published only as a Release asset.
+build/
+dist/
+*.spec
