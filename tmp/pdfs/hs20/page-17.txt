@@ -1,0 +1,56 @@
+Inspectionitem Judgementstandard
+Component soldering: No cold soldering,
+short/open circuit,burr,tin ball. Component
+D
+Theflat encapsulationcomponent position
+T
+deviation must be less than 1/2 width of
+L
+the pin(Pic.1)； ,
+司L≤W/2 W
+The sheet component deviation: pin .
+deviatesfromthe padandcontactwith the O
+公
+nearcomponents isnotpermitted（Pic.2） C
+限
+L
+A
+lead defect: 有
+I
+Thelead lack mustbe lessthan 1/2ofits R Component
+Solderingpad Lead
+业
+width; T
+FPC Thelead burrmustbe lessthan 1/2 ofthe S
+9 实 U
+defect seam; L1>0
+D
+Impuritiesconnectw昇ith the near leadsis L2>0
+N
+notpermitted I
+汉
+G
+圳
+N
+E head BaseBoard
+深
+ConnectorsolderinHg:
+Solderingtinisnotpermitinthisarea
+Solderingtin isaSt contactposition ofthe
+N
+plug andsocketis notpermitted Solderingtinisnotpermitinthisarea
+A
+Nofoundationis scald
+H
+Seriouscavedistortiononplug and socket socket
+contactpinis notpermitted 座
+N
+BaseBoard
+E
+H
+Z
+N
+E
+H
+S
+17/18 www.hslcm.com

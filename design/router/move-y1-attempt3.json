@@ -1,0 +1,71 @@
+﻿{
+  "committed": true,
+  "before": {
+    "connection": 14,
+    "netlist": 1,
+    "hard": 0,
+    "names": {
+      "Connection Error": 14,
+      "Netlist Error": 1
+    }
+  },
+  "after": {
+    "connection": 14,
+    "netlist": 1,
+    "hard": 0,
+    "names": {
+      "Connection Error": 14,
+      "Netlist Error": 1
+    }
+  },
+  "oldPlacement": {
+    "x": 885,
+    "y": 960,
+    "rotation": 180,
+    "layer": 2
+  },
+  "newPlacement": {
+    "x": 785.205,
+    "y": 1010,
+    "rotation": 180
+  },
+  "deleted": {
+    "lines": 19,
+    "vias": 2
+  },
+  "created": {
+    "lines": [
+      "e86f1c28b37221d2",
+      "3ab600d7901a82e6",
+      "c04bd8e9044b5b05",
+      "b94713905f806036",
+      "4dced735c519dcac",
+      "fe767dee9fbb2bfd",
+      "850a7e68d8d8616c",
+      "2affd291483645f1",
+      "975f4da8eeb79be6",
+      "b32ec3e87366bd51",
+      "962cdb6d9c42fd0f",
+      "67875438ad0fc684",
+      "1cdba82ae10fadf6",
+      "e3d740ecd627a397",
+      "357fdbf303a24b1a",
+      "165bf752ff219365",
+      "af17e0e35a7aa3f0"
+    ],
+    "vias": [
+      "aa865acf889a1426",
+      "aeaaac8c34882d5a"
+    ]
+  },
+  "pads": {
+    "xin": {
+      "x": 828.515,
+      "y": 976.535
+    },
+    "xout": {
+      "x": 741.895,
+      "y": 1043.4650000000001
+    }
+  }
+}

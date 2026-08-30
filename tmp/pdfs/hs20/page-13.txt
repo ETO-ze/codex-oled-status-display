@@ -1,0 +1,68 @@
+9. RELIABILITY TEST CONDITIONS
+No. Test Item Test Condition Notes
+1 HighTemperatureStorage +80°C / 240H Inspectionafter
+2~4hstorage at
+2 LowTemperatureStorage -30°C / 240H
+roomtemperature,
+D
+3 HighTemperatureOperating +70°C / 240H thesampleshall be
+T
+freefrom defects:
+4 LowTemperatureOperating -20°C / 240H L
+1.Air,bubble inthe
+Ta=-10°C~+25~+50°C,10 司
+5 TemperatureCycle LC.D;
+Cycle,per30min O
+2.Seal leak;
+公
+HighTemperature/Humidity C
+6 60°C,90%RH /120H 3.Non-display;
+storage
+限 4.Missing
+L
+Frequency: 10Hz~55Hz~10Hz
+A segments;
+7 VibrationTest Amplitude:有1.5mm, 2hoursfor each
+I 5.Glasscrack;
+directionof X,RY, Z
+6.Thesurfaceshall
+业
+T
+Droptothegroundfrom 1m height, befreefrom
+8 PackingDropTest S
+实1corner,3edges, 6surfaces. damage.
+U
+D 7.Theelectrical
+昇
+Voltage:±N8KV R: 330Ω C: 150pF characteristics
+9 ESDtest
+Air disIcharge,Threeorfive times. requirementsshall
+汉
+besatisfied.
+G
+圳
+N
+Remarks: E
+深
+H
+(1) Thetestsamplesshould beapplied toonly onetest item.
+S
+(2) Samplesiz e foreachtest itemis 5~10pcs.
+N
+(3) For HighTemperatuAre/Humidity storagetest, purewater (resistance>10M) should beused.
+H
+(4) In caseofmalfunctiondefectcausedbyESD damage,if it would berecoveredtonormal state
+after resetting,it would bejudgeasagood part.
+N
+(5) Failure Ejudgment criterion: basic specification, electrical characteristic, mechanical
+H
+characteristic, opticalcharacteristic.
+Z
+N
+E
+H
+S
+10. PACKING SPECIFICATION
+TBD
+13/18
+www.hslcm.com

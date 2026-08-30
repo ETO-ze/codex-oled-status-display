@@ -1,0 +1,11 @@
+{
+  "net": "GND",
+  "root": "4371f2126e279551e126",
+  "routed": [],
+  "failure": {
+    "pad": "231f411524cb6722e14",
+    "message": "No route from pad 231f411524cb6722e14 at 682.56,385; visited=1118848 viaClearVisited=688564 nearest=0.01 nearestLayer=15 startBlocked=false viaBlocked=true around=[{\"dx\":1,\"dy\":0,\"blocked\":false},{\"dx\":-1,\"dy\":0,\"blocked\":true},{\"dx\":0,\"dy\":1,\"blocked\":false},{\"dx\":0,\"dy\":-1,\"blocked\":true},{\"dx\":1,\"dy\":1,\"blocked\":false},{\"dx\":1,\"dy\":-1,\"blocked\":true},{\"dx\":-1,\"dy\":1,\"blocked\":false},{\"dx\":-1,\"dy\":-1,\"blocked\":true}]"
+  },
+  "paths": [],
+  "vias": []
+}

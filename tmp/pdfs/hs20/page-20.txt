@@ -1,0 +1,61 @@
+LCD_WriteData(0x11);
+LCD_WriteData(0x3d);
+LCD_WriteData(0x47);
+LCD_WriteData(0x55);
+LCD_WriteData(0x53);
+LCD_WriteData(0x1a);
+LCD_WriteData(0x16);
+LCD_WriteData(0x14);
+LCD_WriteData(0x1f);
+LCD_WriteData(0x22);
+D
+LCD_WriteCommand(0xe1);
+T
+LCD_WriteData(0xd0);
+L
+LCD_WriteData(0x02);
+,
+司
+LCD_WriteData(0x08); .
+LCD_WriteData(0x0d); O
+公
+C
+LCD_WriteData(0x12);
+LCD_WriteData(0x2c); 限
+L
+LCD_WriteData(0x43);
+A
+有
+LCD_WriteData(0x55); I
+LCD_WriteData(0x53); R
+业
+T
+LCD_WriteData(0x1e);
+S
+LCD_WriteData(0x1b); 实
+U
+LCD_WriteData(0x19);
+D
+LCD_WriteData(0x20); 昇 N
+LCD_WriteData(0x22); I
+汉
+LCD_WriteCommand(0x29);
+G
+圳
+N
+}
+E
+深
+H
+S
+N
+A
+H
+N
+E
+H
+Z
+N
+E
+H
+S

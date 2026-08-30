@@ -1,0 +1,114 @@
+{
+  "net": "+1V1",
+  "root": "89350a142ecc4ffee15",
+  "routed": [
+    {
+      "pad": "4371f2126e279551e92",
+      "cost": 1036,
+      "states": 75
+    }
+  ],
+  "failure": {
+    "pad": "4371f2126e279551e114",
+    "message": "No route from pad 4371f2126e279551e114 at 955.865,575.845; visited=19 viaClearVisited=0 nearest=251.72 nearestLayer=2 startBlocked=false viaBlocked=true around=[{\"dx\":1,\"dy\":0,\"blocked\":false},{\"dx\":-1,\"dy\":0,\"blocked\":true},{\"dx\":0,\"dy\":1,\"blocked\":false},{\"dx\":0,\"dy\":-1,\"blocked\":false},{\"dx\":1,\"dy\":1,\"blocked\":false},{\"dx\":1,\"dy\":-1,\"blocked\":false},{\"dx\":-1,\"dy\":1,\"blocked\":true},{\"dx\":-1,\"dy\":-1,\"blocked\":true}]"
+  },
+  "paths": [
+    {
+      "net": "+1V1",
+      "layer": 2,
+      "x1": 908.625,
+      "y1": 844.155,
+      "x2": 907.5,
+      "y2": 855,
+      "width": 8
+    },
+    {
+      "net": "+1V1",
+      "layer": 2,
+      "x1": 907.5,
+      "y1": 855,
+      "x2": 907.5,
+      "y2": 865,
+      "width": 8
+    },
+    {
+      "net": "+1V1",
+      "layer": 16,
+      "x1": 907.5,
+      "y1": 865,
+      "x2": 930,
+      "y2": 865,
+      "width": 8
+    },
+    {
+      "net": "+1V1",
+      "layer": 16,
+      "x1": 930,
+      "y1": 865,
+      "x2": 935,
+      "y2": 860,
+      "width": 8
+    },
+    {
+      "net": "+1V1",
+      "layer": 16,
+      "x1": 935,
+      "y1": 860,
+      "x2": 937.5,
+      "y2": 860,
+      "width": 8
+    },
+    {
+      "net": "+1V1",
+      "layer": 16,
+      "x1": 937.5,
+      "y1": 860,
+      "x2": 940,
+      "y2": 857.5,
+      "width": 8
+    },
+    {
+      "net": "+1V1",
+      "layer": 16,
+      "x1": 940,
+      "y1": 857.5,
+      "x2": 1037.5,
+      "y2": 857.5,
+      "width": 8
+    },
+    {
+      "net": "+1V1",
+      "layer": 16,
+      "x1": 1037.5,
+      "y1": 857.5,
+      "x2": 1042.5,
+      "y2": 852.5,
+      "width": 8
+    },
+    {
+      "net": "+1V1",
+      "layer": 2,
+      "x1": 1042.5,
+      "y1": 852.5,
+      "x2": 1077.5,
+      "y2": 817.5,
+      "width": 8
+    }
+  ],
+  "vias": [
+    {
+      "net": "+1V1",
+      "x": 907.5,
+      "y": 865,
+      "hole": 8,
+      "diameter": 14
+    },
+    {
+      "net": "+1V1",
+      "x": 1042.5,
+      "y": 852.5,
+      "hole": 8,
+      "diameter": 14
+    }
+  ]
+}

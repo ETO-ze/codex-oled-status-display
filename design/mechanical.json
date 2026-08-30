@@ -1,0 +1,40 @@
+{
+  "schema_version": 2,
+  "status": "pcb_electrical_complete_enclosure_fit_provisional",
+  "display": {
+    "part": "HS20HS072RX",
+    "envelope_mm": [51.8, 36.2],
+    "visible_area_mm": [40.8, 30.6],
+    "thickness_mm": 2.05,
+    "mounting_holes": null,
+    "connector": "12P 0.5 mm FPC, 6.5 mm contact width, 20.725 mm free tail; contacts face display front; upper-contact ZIF"
+  },
+  "pcb": {
+    "outline_mm": [45.0, 32.0, 1.2],
+    "layers": 4,
+    "component_side": "front_J1_only_rear_all_other_components",
+    "usb_c_edge": "south",
+    "layout_target": "LCD FPC north edge, USB-C south edge, rear BOOT/RUN buttons at opposite lower corners, rear WS2812B at upper-left",
+    "stackup_policy": "Top/front signals and J1; Inner1 GND-only; Inner2 power/low-speed; Bottom/rear components and signals"
+  },
+  "enclosure": {
+    "outer_mm": [56.0, 62.0, 8.0],
+    "window_mm": [41.6, 31.4],
+    "wall_mm": 1.6,
+    "display_retention": "front bezel plus compliant foam gasket and rear non-load-bearing support",
+    "usb_opening_mm": [10.0, 4.0],
+    "rear_controls": {
+      "boot_center_from_pcb_origin_mm": [6.350, 4.572],
+      "run_center_from_pcb_origin_mm": [38.608, 4.572],
+      "led_center_from_pcb_origin_mm": [6.350, 25.400],
+      "aperture_note": "final diameters depend on selected button cap and light-pipe parts"
+    }
+  },
+  "release_blockers": [
+    "actual FPC thickness and safe bend radius",
+    "display mounting-hole coordinates or confirmed bezel datum",
+    "USB-C protrusion from the final PCB edge",
+    "measured rear component heights and button-cap geometry",
+    "selected WS2812B light pipe or diffuser dimensions"
+  ]
+}

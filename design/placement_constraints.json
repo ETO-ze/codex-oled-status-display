@@ -1,0 +1,24 @@
+{
+  "schema_version": 2,
+  "board_mm": {"width": 45.0, "height": 32.0, "thickness": 1.2, "layers": 4},
+  "side_policy": "LCD-facing side contains only J1/FPC; RP2040, USB-C, buttons, WS2812B and support circuitry are on the rear side",
+  "anchors": [
+    {"component": "J1", "position_mm": [22.479, 28.956], "side": "front", "constraint": "12P 0.5 mm upper-contact ZIF; gold fingers face the display front"},
+    {"component": "J2", "position_mm": [22.479, 5.334], "side": "rear", "constraint": "USB-C centered on the south edge; sole data/download interface"},
+    {"component": "S1", "position_mm": [6.350, 4.572], "side": "rear", "constraint": "BOOT button; keep actuator and enclosure aperture clear"},
+    {"component": "S2", "position_mm": [38.608, 4.572], "side": "rear", "constraint": "RUN button; keep actuator and enclosure aperture clear"},
+    {"component": "U5", "position_mm": [6.350, 25.400], "side": "rear", "constraint": "LED_5050_WS2812B light source; reserve light-pipe/window volume"}
+  ],
+  "critical": [
+    {"components": ["U1"], "position_mm": [22.479, 18.034], "constraint": "RP2040 rear-side core; exposed-pad thermal-via array retained"},
+    {"components": ["U2"], "position_mm": [20.955, 11.938], "constraint": "QSPI flash below the RP2040 QSPI edge; do not move to the MCU right side"},
+    {"components": ["Y1", "C11", "C12"], "constraint": "12 MHz crystal network immediately above U1; no vias"},
+    {"components": ["D1", "R11", "R12"], "constraint": "USB protection and series resistors between J2 and U1; align MCU-side D+/D- without crossing"},
+    {"components": ["U4", "L2", "D2"], "constraint": "backlight boost compact in the north-east zone near J1 LED pins"},
+    {"components": ["U5", "U6", "R4", "C17"], "constraint": "WS2812B and level shifter compact in the north-west zone; keep away from USB pair"},
+    {"net": "GND", "constraint": "Inner1 is GND-only; explicit GND connectivity plus continuous copper, no ordinary signals"},
+    {"net": "USB_DP/USB_DM", "constraint": "matched full-speed USB pair over continuous Inner1 ground; actual final mismatch about 1.1 mm"}
+  ],
+  "routing_gate": "No routing or copper-pour work may begin until component overlap, board-edge, actuator, connector and LCD/FPC keepout checks pass",
+  "clearance_mm": {"board_edge": 0.5, "module_to_lcd": 1.0}
+}

@@ -1,0 +1,54 @@
+6. MODULE INTERFACE DESCRIPTION
+Pin
+Symbol Description
+No.
+1 GND Power Ground
+2 CS Chipselectinputpin D
+T
+3 RS Serves as command orparameter select. L
+,
+4 SCL Thispinisusedserialinterfaceclockin 司
+.
+O
+5 SDA Thedataisapplied ontherisinged公ge oftheSCLsignal
+C
+6 RST Resetinputpin 限
+L
+7 NC NC A
+有
+I
+8 I/O-VCC I/O supplyforinterface logic circuitsR(2.8V)
+业
+T
+9 VCC Power supplyforinterface logiSc circuits(2.8V)
+实
+U
+10 A Back-light Anode D
+昇
+N
+11 K Back-light Cathode
+I
+汉
+12 GND Power Ground
+G
+圳
+N
+E
+深
+H
+S
+N
+A
+H
+N
+E
+H
+Z
+N
+E
+H
+S
+7. REFERENCE APPLICATION CIRCUIT
+Pleaseconsultour technical department fordetail information.
+11/18
+www.hslcm.com

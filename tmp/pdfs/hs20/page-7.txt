@@ -1,0 +1,77 @@
+4. OPTICAL CHARACTERISTICS
+The following items are measured under stable conditions. The optical characteristics should be
+measuredina darkroom.
+Measuringequipment:BM-5AS, BM-7, EZ-Contrast.
+(Ta=252°C)
+Parameter Symbol Condition Min. Typ. Max. Unit Note
+D
+Contrast Ratio BM-7
+C/R - 280 300 - - T
+(Center point) Note(2)
+L
+Luminanceof white ,
+L B/Lon 15% TBD 司15% cd/m2 CA-210
+(Center point) w .
+O
+公 BM-7
+Luminanceuniformity U 80 - - C
+W
+Note(3)
+限
+L BM-5AS
+ResponseTime Tr+Tf - 30 - ms
+A Note(4)
+有
+I
+W  = 0. 0.288 0.308 0.328
+X R
+White Normal 业
+T
+W 0.305 0.325 0.345
+X viewing S
+实
+R angle 0.592U0.612 0.632
+X
+Color Red B/LOn D
+R 昇 0.309 0.329 0.349
+Y N CA-210
+Chromaticity -
+G I 0.279 0.299 0.319 Note(5)
+(CIE1931) X汉Note(1)
+Green
+G G0.547 0.567 0.587
+y
+圳
+N
+B 0.124 0.144 0.164
+X E
+Bl深ue
+H
+B 0.090 0.110 0.130
+Y
+S
+N - 45 -
+T
+Hor.
+A
+Viewing H  B - 20 - EZ Contrast
+C/R10 Deg
+Angle  - 45 - Note(6)
+L
+NVer.
+E  R - 20 -
+H
+OptimaView Direction ALL Note(7)
+Z
+N
+* This condition will be changed by the evaluation circumstance. If product is exposed to high
+E
+Htemperatures for extended time, there is a possibility of the polarizer film damage which
+S could degradetheopticalcharacteristics.
+Notes:
+(1) TestEquipment Setup:After stabilizing andleaving thepanel aloneat a given temperaturefor
+30min, themeasurement should beexecuted. Measurement should beexecuted ina stable,
+windless, and darkroom30minafter lightingtheback-light.This should bemeasuredin the
+centerof screen.
+7/18
+www.hslcm.com

@@ -1,0 +1,21 @@
+# EasyEDA transaction report
+
+- Transaction ID: `TX-20260811-205638-CREATE-PROJECT`
+- Status: `FAILED_SAFE`
+- Bridge: `http://127.0.0.1:49620`
+- Window ID: `85b58ff7-28d1-4412-9105-8e40e7e00e30`
+- Pinned project: `CardWallet_Secure_HW_v0_5`
+- Pinned project UUID: `f915c117c833075a1a0ade69e689d9958f5e898c65f7a236b31422e43662eacd`
+- Pinned document UUID: `202a3368af8e500b`
+- Document type: `1` (schematic page)
+- Requested scope: create `CodexOLED LCD 2inch v0.1` without opening it
+- Created primitives/documents/projects: none
+- Modified primitives/documents/projects: none
+- Deleted primitives/documents/projects: none
+- Unexpected differences: none observed; pinned project and document remained unchanged
+- ERC/DRC: not run because the transaction did not touch design data
+- Save result: not attempted
+- Rollback: not required
+- Failure: `DMT_Project.createProject()` returned `undefined` in the local-project workspace with omitted, path-style, and internal team UUID arguments
+- Follow-up: create the local project through the EasyEDA UI, then pin its UUID before schematic writes
+- Local lock release: successful

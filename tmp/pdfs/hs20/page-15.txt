@@ -1,0 +1,58 @@
+Judgementstandard
+Inspectionitem Acceptablenumber
+Category
+A zone Bzone
+①Stagesurplusglass
+b
+b≦0.3mm
+D
+T
+L
+6 Surplusglass ②Surrounding surplus
+,
+glass 司
+.
+ShouldnotinfluenceoutlinedimensionOandassembling.
+公
+C
+限
+L
+①MURA Naked eye examination:Ared,green,blue screendoes
+有
+I
+notallow theappearance, blackscreenrequires visual
+R
+is业notobvious,thespecific reference limit samples.
+T
+Note: theprinciple ofclosingthesampleis tobe
+S
+实installedonUthewholemachine andtheend userwill
+notfindDitinthenormal usage scenario.
+昇
+InspeNctionbasis: 6%ND
+I
+(MURAmainlyintheblackscreen andindoorlight is
+汉
+relativelydark will befound,it isrecommended toturn
+G
+圳 offthe indoorlighting inspection.)
+N
+E
+深
+②PointBlackH/White / 1,undertheblack/grayscreencheck:
+7 MURA point(MURA)S D≦0.10mm Ignored ；
+N 0.10mm<D≦0.3mm,N≦2；
+A
+D>0.3mm: Unqualified。
+H
+2,switchtothered,green, blue inwhich anyone ofthe
+N screenappears black orwhiteor pointtopoint whiteor
+E pointof failure.
+H
+Z
+N
+E
+H
+S
+15/18
+www.hslcm.com

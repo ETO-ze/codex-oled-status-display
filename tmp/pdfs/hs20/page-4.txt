@@ -1,0 +1,56 @@
+1. GENERAL DESCRIPTION
+1.1 DESCRIPTION
+HS20HS072RX isatransmissive type color active matrixTFT(Thin FilmTransistor) liquidcrystal
+display (LCD) thatusesamorphoussiliconTFTasa switchingdevice.This model is composedof a
+TFT-LCDmodule (TFT-LCDpanel, driver ICand FPC), aback-light unit and.The resolutionof 2.4"
+contains240RGB X320 pixels and candisplayup to262kcolors. D
+T
+1.2 GENERAL INFORMATION
+L
+,
+Items Specification U司nit .Note
+O
+Drive element a-SiTFT 公- -
+C
+LCM outline size 51.80(H) x36.20(V) mm
+限
+L
+Active area 40.80(H) x30.6(V) mm -
+A
+有
+I
+Numberof pixels 240(H)X320(V) pixels -
+R
+业
+Pixelarrangement RGBstripe T- -
+S
+PixelPitch 0.1实51x 0.153 um -
+U
+Display color 262K D color -
+昇
+N
+Viewing direction ALL - -
+I
+汉
+Controller / Driver ST7789T3 - -
+G
+圳
+Datainterface NSPI 4W -
+E
+Backlight 4WhiteLEDs InParallels -
+深
+H
+Weight S TBD g
+N
+A
+H
+N
+E
+H
+Z
+N
+E
+H
+S
+4/18
+www.hslcm.com

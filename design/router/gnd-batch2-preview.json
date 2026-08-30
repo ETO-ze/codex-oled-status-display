@@ -1,0 +1,101 @@
+{
+  "net": "GND",
+  "root": "4371f2126e279551e126",
+  "routed": [
+    {
+      "pad": "1f566bad0fd75a91e16",
+      "cost": 1446,
+      "states": 131
+    },
+    {
+      "pad": "1f566bad0fd75a91e14",
+      "cost": 648,
+      "states": 54
+    }
+  ],
+  "failure": {
+    "pad": "29f3f43444b4abe8e8",
+    "message": "No route from pad 29f3f43444b4abe8e8 at 980,369.76; visited=457 viaClearVisited=0 nearest=288.12 nearestPoint=962.5,432.5 nearestLayer=2 startBlocked=false viaBlocked=true around=[{\"dx\":1,\"dy\":0,\"blocked\":false},{\"dx\":-1,\"dy\":0,\"blocked\":false},{\"dx\":0,\"dy\":1,\"blocked\":false},{\"dx\":0,\"dy\":-1,\"blocked\":true},{\"dx\":1,\"dy\":1,\"blocked\":false},{\"dx\":1,\"dy\":-1,\"blocked\":true},{\"dx\":-1,\"dy\":1,\"blocked\":false},{\"dx\":-1,\"dy\":-1,\"blocked\":true}]"
+  },
+  "paths": [
+    {
+      "net": "GND",
+      "layer": 2,
+      "x1": 828.515,
+      "y1": 1043.4650000000001,
+      "x2": 855,
+      "y2": 1025,
+      "width": 8
+    },
+    {
+      "net": "GND",
+      "layer": 2,
+      "x1": 855,
+      "y1": 1025,
+      "x2": 862.5,
+      "y2": 1025,
+      "width": 8
+    },
+    {
+      "net": "GND",
+      "layer": 15,
+      "x1": 862.5,
+      "y1": 1025,
+      "x2": 862.5,
+      "y2": 732.5,
+      "width": 8
+    },
+    {
+      "net": "GND",
+      "layer": 15,
+      "x1": 862.5,
+      "y1": 732.5,
+      "x2": 885,
+      "y2": 710,
+      "width": 8
+    },
+    {
+      "net": "GND",
+      "layer": 2,
+      "x1": 741.895,
+      "y1": 976.535,
+      "x2": 732.5,
+      "y2": 952.5,
+      "width": 8
+    },
+    {
+      "net": "GND",
+      "layer": 2,
+      "x1": 732.5,
+      "y1": 952.5,
+      "x2": 737.5,
+      "y2": 947.5,
+      "width": 8
+    },
+    {
+      "net": "GND",
+      "layer": 15,
+      "x1": 737.5,
+      "y1": 947.5,
+      "x2": 862.5,
+      "y2": 947.5,
+      "width": 8
+    }
+  ],
+  "vias": [
+    {
+      "net": "GND",
+      "x": 862.5,
+      "y": 1025,
+      "hole": 8,
+      "diameter": 12
+    },
+    {
+      "net": "GND",
+      "x": 737.5,
+      "y": 947.5,
+      "hole": 8,
+      "diameter": 12
+    }
+  ]
+}

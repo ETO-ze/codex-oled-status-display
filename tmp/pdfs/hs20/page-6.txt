@@ -1,0 +1,73 @@
+3. ELECTRICAL CHARACTERISTICS
+3.1 LCM DC CHARACTERISTICS
+(Ta=252°C)
+Characteristics Symbol Min. Typ. Max. Unit Note
+Power SupplyVoltage 1 IOVCC 1.65 1.8 3.3 V
+D
+Power SupplyVoltage 2 VCI 2.4 2.75 3.3 V T
+L
+Power SupplyVoltage 3 - - - - V ,
+司
+.
+Power Supplyfor MTP VPP - - - V
+O
+公
+I - TBD - CmA Normalmode
+DD
+CurrentConsumption
+I
+DD-SLEEP
+TB限D LuA Sleep mode
+A
+Input voltage“L” Level V IL GND 有- 0.3IOVCC V IOVCC=1.65~
+I
+Inputvoltage“H” Level V 0.7IOVCC - RIOVCC V 3.3
+IH
+业
+T
+Output voltage“L” Level V GND - 0.2IOVCC V I =1mA
+oL S OL
+实
+U
+Output voltage“H”Level V 0.8IOVCC - IOVCC V I =-1mA
+oH OH
+D
+昇
+N
+3.2 BACK-LIGHT UNIT CHARACTERISTICS
+I
+汉
+The back-lightsystem is anedge-lighting typewith 4white LEDs.The characteristicsof the
+G
+back-light areshown in t圳hefollowing tables.
+N
+(Ta=252°C)
+E
+深
+Characteristics SymbolHCondition Min. Type Max. Unit Notes
+S
+ForwardVolta ge VNf I
+L
+=80mA 2.8 3.0 3.2 V -
+A
+Forward current I
+L
+- 80 - mA -
+H
+Luminance Lv I =80mA TBD TBD -- cd/m2 -
+L
+N
+LED lifetime - I =80mA 20,000 25,000 -- Hr Note1
+E L
+H
+Note:
+Z
+(1) The“LEDlifetime”isdefinedasthemodulebrightnessdecreaseto50%oforiginalbrightness
+N
+at I =80mA.TheLED lifetimecould bedecreasedif operating I is larger than80mA.
+EL L
+H
+Bcklight circuit diagramshown inbelow:
+S
+6/18
+www.hslcm.com

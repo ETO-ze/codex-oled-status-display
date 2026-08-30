@@ -1,0 +1,66 @@
+12. GENERAL PRECAUTIONS
+1.1 HANDING
+(1) Whenthemodule is assembled, it should beattachedtothesystem firmly.Be carefulnot to
+twist andbent themodule.
+(2) Refrainfromstrongmechanicalshockand/oranyforcetothemodule.Inadditiontodamage,
+thismaycauseimproperoperation ordamagetothemoduleand back-light unit. D
+T
+(3) Notethatdisplay modulesarevery fragile andcould beeasily damaged.Do not pressor
+L
+scratchthesurfaceharderthana HBpencil lead. ,
+司
+(4) Wipeoffwater dropletsor oil immediately.If you leave thedropletsfor along.time, straining
+O
+anddiscolorationmayoccur. 公
+C
+(5) Ifthedisplaymodulesurfacebecomescontaminated,breatheon the surfaceandgentlywipe
+限
+it with asoftdrycloth. Ifit is heavily contaminated,should bewipeLd bymoisten clothwith
+isopropyl alcohol or ethyl alcohol solvents, DO NOTwithwater,Aketonetype materials (e.g.
+有
+I
+acetone), aromatic, toluene, ethyl acidor methyl chloride, andsoon.
+R
+业
+(6) Iftheliquid crystalmaterial leaksfrom thepanel, it shoTuld bekept awayfrom theeyes or
+mouth. Incaseofcontact withhands, legsor clothesS, it mustbewashed awaythoroughly with
+实
+soap. U
+D
+(7) Usefinger-stalls withsortglov昇es inorder tokeepdisplay clean duringtheincominginspection
+N
+andassembly process. I
+汉
+(8) Protectionfilmforpolarizer onthemoduleshallbeslowlypeeledoffjustbeforeusesothatthe
+G
+electrostaticcharg圳ecanbe minimized.
+N
+(9) Do not touchdirectlyconductivEe partssuchastheCMOS LSI padandtheinterfaceterminals
+深
+withbarehands, therefore oHperationsshould begroundedwhenever he/shecomesinto
+S
+contactwiththemodules.
+N
+(10) Donote xceedtheabsolutemaximumratingvalue.(Thesupplyvoltagevariation,inputvoltage
+A
+variation, variatioHn in part contentsand environmentaltemperature,and soon), otherwise the
+modulemayb edamaged.
+N
+1.2 SOLDEERING
+H
+(1) Usesoldering ironswithproper groundingand noleakage.
+Z
+(2) FNor No RoHS Product: soldering temperature is290~350°C, soldering timeis3~5s; for RoHS
+E
+Product: solderingtemperatureis 340~370°C, solderingtimeis3~5s.
+H
+(3) Ifsoldering flux isused, be suretoremove anyremaining fluxafter soldering(This doesnot
+S
+apply inthecaseof a non-halogentype of flux).
+1.3 STORAGE
+(1) DO NOTleave themodule in hightemperatureand highhumidity for along times,keepthe
+temperaturefrom0°C to35°C andrelative humidity of lessthan 60%.
+(2) Itishighlyrecommendedtostorethemoduleinadarkplace.TheLiquidcrystalisdeteriorated
+byultraviolet, DONOTleave it indirect sunlightand strongultraviolet rayformanyhours.
+18/18
+www.hslcm.com

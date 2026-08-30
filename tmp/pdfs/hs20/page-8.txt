@@ -1,0 +1,56 @@
+D
+T
+L
+,
+司
+.
+O
+公
+C
+(2) Definition ofContrast Ratio (CR):
+限
+L
+Luminancemeasuredwhen LCD onthe“white” state
+Contrast Ratio (CR) = A
+Luminancemeasur有edwhen LCD oInthe“black” state
+R
+(3) Definition ofLuminanceUniformity:Activ业e areais dividedinto 9measuring areas(Shown in
+T
+below), every measuringpoint is placed atthecenteSr of eachmeasuringarea.
+实
+U
+Min Luminanceof whiteamong9-points
+D
+LuminanceUniformity=
+昇
+x100%
+MaxLuminanceoNf white among9-points
+I
+汉H/6 H/3 H/3 H/6
+G
+圳
+N
+V/6
+E  
+深
+H
+S V/3
+N
+A  
+H
+V/3
+N
+  
+E
+V/6
+H
+Z
+N
+FPC
+E
+H
+Thespot locationsforluminance measurement
+S
+(4) Definition ofResponse time: Sum ofTrandTf.
+8/18
+www.hslcm.com

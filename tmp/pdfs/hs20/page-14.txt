@@ -1,0 +1,73 @@
+11. INSPECTION CRITERION
+Judgementstandard
+Inspectionitem Acceptablenumber
+Category
+A zone Bzone
+Blackspot,Whitespot, A Φ≦0.10 Ignored Ignored
+b
+BrightSpot,Pinhole B 0.10<Φ≦0.20 2 D
+ForeignParticle, C Φ＞0.2 0 T
+BubbleandParticle a
+L
+Betweenpolarizerand Φ=(a+b)/2(mm)
+Totaldefectivepoint(B,C) 3,
+glass,scratchonpolarizer 司
+.
+Brightspot 0.15<Φ≦0.20 O N≤2 Ignored
+公
+C
+Darkspot/Blackspot 0.15<Φ≦0.20 N≤2
+限
+L
+1 Attachedtothetwopixelsare 0.15<Φ≦0.20A N≤2
+有
+brightspots I
+Pixelpoint Evenatwopixelisdark 0.15<ΦR≦0.20 N≤2
+defect 业
+T
+Pixeltotalnumber 0S.15<Φ≦0.20 N≤2
+实
+U
+Note1: thespotdefect caused byfDoreignmatter is judged according
+昇
+tothedefect oftheforeign bodNy.
+I
+Note2: whenthelight isnot wired toshowthetype of defects.
+汉
+G
+圳 A W≦0.03 L≦3.0 Ignored Ignored
+Blackline,White W N B 0.03<W≦0.05 L≦3.0 2
+line,Bubbleand E
+深 C 0.05<W 0
+ParticleBetween H
+2
+Polarizerand S
+glass,Scratchon L N Totaldefectivepoint(B,C) 2
+polarizer
+A
+W:Width,L:Length(mm)
+H
+Contrast A Φ≦0.1 Ignored Ignored
+variat ion b B 0.1<Φ≦0.3 2
+N
+C Φ＞0.3 0
+3 E
+H a
+Totaldefectivepoint(B,C) 2
+Z
+Φ=(a+b)/2(mm)
+N
+4 BubEbleinsidecell anysize none none
+H
+Scratchanddamageon
+S
+polarizer,particleon
+Refertoitem1anditem2.
+polarizerorbetween
+Polarizerdefect polarizerandglass.
+5 (ifPolarizeris A Φ≦0.3 Ignored Ignored
+used) B 0.3<Φ≦0.5 2
+Bubble,dentandconvex C 0.5<Φ 0
+Totaldefectivepoint(B,C) 2
+14/18
+www.hslcm.com

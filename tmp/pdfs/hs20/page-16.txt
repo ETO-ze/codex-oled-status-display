@@ -1,0 +1,66 @@
+Judgmentstandard
+Inspection item
+Category(application:Bzone)
+①Thefrontofleadterminals
+A Ifa≦tand b≦1.0, cis notlimited
+B a≦t,1≦b≦2mm,c≦3mm
+b D
+C Ifglasscrack coveralignmentmark,b≦0.5mm.
+T
+b
+L
+,
+c Crackat two sids 司 oflead terminals should not
+w D .
+a cover patternsand alignmentmark
+O
+t 公
+C
+②Surrounding
+crack―non-contactside 限
+L
+seal A
+有
+t I
+c b a
+R
+业
+b<InnerbordTerline ofthe seal
+S
+实
+U
+D
+昇
+N
+Innerborderlineoftheseal
+I
+Glass Outerborderlin汉eoftheseal
+③ Surrounding crack― contact b<Outerborderline ofthe seal
+8 defect G
+side 圳
+crack N
+E
+深
+H
+seal
+S
+t
+N
+A
+c b a
+H
+N
+E
+HInnerborderlineoftheseal
+ZOuterborderlineoftheseal
+N
+④Corner A a≦t,b≦3.0,c≦3.0
+E
+H
+*Glasscrackshouldnotcoverpatternsusedfor
+S
+a t
+w
+c
+16/18
+www.hslcm.com

@@ -1,0 +1,61 @@
+2. ABSOLUTE MAXIMUM RATING
+(Ta=252°C, Vss=GND=0V)
+Uni
+Characteristics Symbol Min. Typ Max. Notes
+t
+IOVCC -0.3 - 4.6 V
+SupplyVoltage
+VCI -0.3 - 4.6 V
+D
+TFTGate Onvoltage VGH -0.3 - 30 V T
+L
+TFTGateOffvoltage VGL -0.3 - 30 V ,
+司
+.
+BacklightForward Current I - 80 mA
+F
+O
+公
+OperatingTemperature T -20 +70 C°C (1),(3)
+OPR
+StorageTemperature T -30 限 +80 °C (2),(3)
+STG L
+A
+Humidity RH - 90 % Max. 60°C
+有
+I
+R
+Notes:
+业
+T
+(1) In case of below 0°C, the response time of liquid crystal (LC) becomes slower and the
+S
+color of panel becomes darke实r than normal one. Level of retardation depends on
+U
+temperature, because of the LC characterisDtics.
+昇
+(2) If product is exposed to high temperatuNres for extended time, there is a possibility of
+I
+the polarizer film damage which could degrade the optical characteristics.
+汉
+(3) Permanent damage to the device may occur if maximum values are exceeded or
+G
+reverse voltage is圳loaded.
+N
+Functional operation shoulEd be restricted to the conditions described under normal
+深
+operating conditions. H
+S
+N
+A
+H
+N
+E
+H
+Z
+N
+E
+H
+S
+5/18
+www.hslcm.com

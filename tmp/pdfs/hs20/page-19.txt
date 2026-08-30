@@ -1,0 +1,75 @@
+void ST7789V_INITIAL ()
+{
+//‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐ST7735R Reset Sequence‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐//
+RES =1;
+delay(100); //Delay 1ms
+RES =0;
+delay(200); //Delay 1ms
+RES =1;
+delay(500); //Delay 120ms
+//‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐//
+D
+LCD_WriteCommand(0x11);
+T
+delay (120); //Delay 120ms
+L
+//‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐Display Setting‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐//
+,
+司
+LCD_WriteCommand(0x36); .
+LCD_WriteData(0x00); //竖屏显示 O
+公
+//LCD_WriteData(0xA0); //横屏显示 C
+LCD_WriteCommand(0x3a); 限
+L
+LCD_WriteData(0x05);
+A
+有
+//‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐ST7789V Frame rate setting‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐// I
+LCD_WriteCommand(0xb2); R
+业
+T
+LCD_WriteData(0x0c);
+S
+LCD_WriteData(0x0c); 实
+U
+LCD_WriteData(0x00);
+D
+LCD_WriteData(0x33); 昇 N
+LCD_WriteData(0x33); I
+汉
+LCD_WriteCommand(0xb7);
+G
+LCD_WriteData(0x35); 圳
+N
+//‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐ST7789V Power setting‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐//
+E
+LCD_WriteCommand(0xbb); 深
+H
+LCD_WriteData(0x20); S
+LCD_WriteCommand(0xc0); N
+A
+LCD_WriteData(0x2c);
+H
+LCD_WriteComman d(0xc2);
+LCD_WriteData( 0x01);
+N
+LCD_WriteCommand(0xc3E);
+LCD_WriteData(0x0b); H
+Z
+LCD_WriteCommand(0xc4);
+N
+L CD_WriteData(0x20);
+E
+LCD_WriteCommand(0xc6);
+H
+LCD_WrSiteData(0x0f);
+LCD_WriteCommand(0xd0);
+LCD_WriteData(0xa4);
+LCD_WriteData(0xa1);
+//‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐ST7789V gamma setting‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐‐//
+LCD_WriteCommand(0xe0);
+LCD_WriteData(0xd0);
+LCD_WriteData(0x03);
+LCD_WriteData(0x09);
+LCD_WriteData(0x0e);

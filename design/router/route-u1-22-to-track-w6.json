@@ -1,0 +1,11 @@
+{
+  "net": "+3V3",
+  "root": "4371f2126e279551e102",
+  "routed": [],
+  "failure": {
+    "pad": "4371f2126e279551e91",
+    "message": "No route from pad 4371f2126e279551e91 at 892.875,844.155; visited=280 viaClearVisited=0 nearest=84.59 nearestPoint=972.5,792.5 nearestLayer=2 startBlocked=false viaBlocked=true around=[{\"dx\":1,\"dy\":0,\"blocked\":false},{\"dx\":-1,\"dy\":0,\"blocked\":true},{\"dx\":0,\"dy\":1,\"blocked\":false},{\"dx\":0,\"dy\":-1,\"blocked\":false},{\"dx\":1,\"dy\":1,\"blocked\":false},{\"dx\":1,\"dy\":-1,\"blocked\":false},{\"dx\":-1,\"dy\":1,\"blocked\":true},{\"dx\":-1,\"dy\":-1,\"blocked\":true}]"
+  },
+  "paths": [],
+  "vias": []
+}

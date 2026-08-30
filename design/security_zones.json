@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "design": "CodexOLED_LCD2_v0_1",
+  "zones": [],
+  "note": "This product is a status display, not a hardware wallet; no secure-element zones are defined."
+}
+

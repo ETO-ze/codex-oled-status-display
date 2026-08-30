@@ -1,0 +1,197 @@
+{
+  "net": "GND",
+  "root": "4371f2126e279551e126",
+  "routed": [
+    {
+      "pad": "7544e5717138b021e14",
+      "cost": 2784,
+      "states": 202
+    },
+    {
+      "pad": "60955c3c50d5f766e5",
+      "cost": 1016,
+      "states": 66
+    },
+    {
+      "pad": "7fccf85f4d202874e8",
+      "cost": 256,
+      "states": 12
+    },
+    {
+      "pad": "c4320b0661efa981e14",
+      "cost": 492,
+      "states": 36
+    }
+  ],
+  "failure": {
+    "pad": "cec40566d55aceb7e36",
+    "message": "No route from pad cec40566d55aceb7e36 at 919.53,1218.98; visited=114 viaClearVisited=0 nearest=454.05 nearestPoint=922.5,1162.5 nearestLayer=1 startBlocked=false viaBlocked=true around=[{\"dx\":1,\"dy\":0,\"blocked\":false},{\"dx\":-1,\"dy\":0,\"blocked\":true},{\"dx\":0,\"dy\":1,\"blocked\":false},{\"dx\":0,\"dy\":-1,\"blocked\":false},{\"dx\":1,\"dy\":1,\"blocked\":false},{\"dx\":1,\"dy\":-1,\"blocked\":false},{\"dx\":-1,\"dy\":1,\"blocked\":true},{\"dx\":-1,\"dy\":-1,\"blocked\":true}]"
+  },
+  "paths": [
+    {
+      "net": "GND",
+      "layer": 2,
+      "x1": 1377.56,
+      "y1": 1100,
+      "x2": 1377.5,
+      "y2": 1117.5,
+      "width": 8
+    },
+    {
+      "net": "GND",
+      "layer": 2,
+      "x1": 1377.5,
+      "y1": 1117.5,
+      "x2": 1377.5,
+      "y2": 1125,
+      "width": 8
+    },
+    {
+      "net": "GND",
+      "layer": 15,
+      "x1": 1377.5,
+      "y1": 1125,
+      "x2": 1342.5,
+      "y2": 1125,
+      "width": 8
+    },
+    {
+      "net": "GND",
+      "layer": 15,
+      "x1": 1342.5,
+      "y1": 1125,
+      "x2": 1052.5,
+      "y2": 835,
+      "width": 8
+    },
+    {
+      "net": "GND",
+      "layer": 15,
+      "x1": 1052.5,
+      "y1": 835,
+      "x2": 1010,
+      "y2": 835,
+      "width": 8
+    },
+    {
+      "net": "GND",
+      "layer": 15,
+      "x1": 1010,
+      "y1": 835,
+      "x2": 885,
+      "y2": 710,
+      "width": 8
+    },
+    {
+      "net": "GND",
+      "layer": 2,
+      "x1": 1479.51,
+      "y1": 925.5899999999999,
+      "x2": 1420,
+      "y2": 987.5,
+      "width": 8
+    },
+    {
+      "net": "GND",
+      "layer": 15,
+      "x1": 1420,
+      "y1": 987.5,
+      "x2": 1312.5,
+      "y2": 1095,
+      "width": 8
+    },
+    {
+      "net": "GND",
+      "layer": 2,
+      "x1": 1320.34,
+      "y1": 1010,
+      "x2": 1335,
+      "y2": 1025,
+      "width": 8
+    },
+    {
+      "net": "GND",
+      "layer": 2,
+      "x1": 1335,
+      "y1": 1025,
+      "x2": 1337.5,
+      "y2": 1025,
+      "width": 8
+    },
+    {
+      "net": "GND",
+      "layer": 2,
+      "x1": 1337.5,
+      "y1": 1025,
+      "x2": 1360,
+      "y2": 1047.5,
+      "width": 8
+    },
+    {
+      "net": "GND",
+      "layer": 2,
+      "x1": 1377.56,
+      "y1": 900,
+      "x2": 1392.5,
+      "y2": 910,
+      "width": 8
+    },
+    {
+      "net": "GND",
+      "layer": 2,
+      "x1": 1392.5,
+      "y1": 910,
+      "x2": 1400,
+      "y2": 910,
+      "width": 8
+    },
+    {
+      "net": "GND",
+      "layer": 15,
+      "x1": 1400,
+      "y1": 910,
+      "x2": 1400,
+      "y2": 967.5,
+      "width": 8
+    },
+    {
+      "net": "GND",
+      "layer": 15,
+      "x1": 1400,
+      "y1": 967.5,
+      "x2": 1420,
+      "y2": 987.5,
+      "width": 8
+    }
+  ],
+  "vias": [
+    {
+      "net": "GND",
+      "x": 1377.5,
+      "y": 1125,
+      "hole": 8,
+      "diameter": 12
+    },
+    {
+      "net": "GND",
+      "x": 1420,
+      "y": 987.5,
+      "hole": 8,
+      "diameter": 12
+    },
+    {
+      "net": "GND",
+      "x": 1360,
+      "y": 1047.5,
+      "hole": 8,
+      "diameter": 12
+    },
+    {
+      "net": "GND",
+      "x": 1400,
+      "y": 910,
+      "hole": 8,
+      "diameter": 12
+    }
+  ]
+}

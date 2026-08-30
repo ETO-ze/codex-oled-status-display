@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "design": "CodexOLED_HS20HS072RX_v0_2",
+  "blocks": [
+    {"id": "bare_rp2040", "components": ["U1", "U2", "Y1", "U3"], "role": "bare RP2040, external QSPI flash, 12 MHz clock, and 3.3 V power"},
+    {"id": "usb_debug", "components": ["J2", "D1", "R*", "S1", "S2", "J3"], "role": "USB-C data/power, CC detection, ESD, BOOT/RUN, and SWD"},
+    {"id": "lcd_interface", "components": ["J1", "R1", "R2", "R3", "R4", "R5", "C1", "C2"], "role": "HS20HS072RX ST7789T3 SPI LCD interface"},
+    {"id": "backlight", "components": ["U5", "L1", "D2", "R*", "C*"], "role": "80 mA PWM-controlled LCD boost/current sink"},
+    {"id": "status_rgb", "components": ["U4", "U5", "R*", "C*"], "role": "one 5050 WS2812B powered from USB 5 V with 5 V data buffer"}
+  ]
+}
