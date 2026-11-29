@@ -1,10 +1,11 @@
 # Codex OLED Status Display
 
-一个独立的桌面状态显示器：本机 Codex Desktop 的活动状态通过 USB-C 发送到
-RP2040-Zero，在 1.3 英寸 SH1106 OLED 和三色 LED 上实时显示。
+把本机 Codex Desktop 的活动状态送到桌边：一根 USB-C 线连接 RP2040-Zero，在 1.3 英寸 SH1106 OLED 和三色 LED 上显示当前状态。
 
 > 本项目只在本机读取 Codex session 事件类型。不会将提示词、回复文本、工具参数
 > 或工具输出发送到开发板。
+
+[可编辑 PCB 工程](codex.eprj2) · [装配说明](docs/ASSEMBLY.md) · [状态如何映射到屏幕](docs/WORKFLOW.md)
 
 ![DuskRain startup frames](docs/images/startup-frames.png)
 
@@ -94,10 +95,9 @@ Upload the animation and driver modules as well on a new board. Details are in
 
 ### 3. Start the local bridge and display preview
 
-Connect the RP2040-Zero by USB-C, then run:
+Connect the RP2040-Zero by USB-C, then run this from the repository root:
 
 ```powershell
-cd H:\playfround\codex_oled_display
 powershell -ExecutionPolicy Bypass -File .\host\run_codex_oled.ps1
 ```
 
